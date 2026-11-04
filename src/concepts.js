@@ -34,4 +34,12 @@ export const CONCEPTS = [
     href: './concepts/vindra/',
     hrefLabel: 'Launch the full animation ↗',
   },
+  {
+    title: 'Sky',
+    note: 'A personal landing page where a flock of pixel birds drifts across the sky and follows your cursor. Open the page and move your mouse.',
+    type: 'image',
+    src: './concepts/birds-in-the-sky/screenshot.webp',
+    href: './concepts/birds-in-the-sky/',
+    hrefLabel: 'Open the interactive page ↗',
+  },
 ];
