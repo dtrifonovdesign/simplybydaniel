@@ -49,7 +49,10 @@ export function initGallery({ getLenis, reduced, getCursor }) {
     note.textContent = c.note || '';
     count.textContent = (i + 1) + ' / ' + CONCEPTS.length;
     full.hidden = !c.href;
-    if (c.href) { full.href = c.href; full.textContent = c.hrefLabel || 'Open full page ↗'; }
+    if (c.href) {
+      full.href = c.href; full.textContent = c.hrefLabel || 'Open full page ↗';
+      if (/^https?:/.test(c.href)) { full.target = '_blank'; full.rel = 'noopener'; } else { full.removeAttribute('target'); full.removeAttribute('rel'); }
+    }
     dots.querySelectorAll('.gallery__dot').forEach((d, k) => { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
   }
 

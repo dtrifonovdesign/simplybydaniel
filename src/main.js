@@ -11,6 +11,7 @@ import { initPerf } from './perf.js';
 import { scroll, updateScroll } from './scroll.js';
 import { initAnalytics } from './analytics.js';
 import { initNotice } from './notice.js';
+import { initPromo } from './promo.js';
 import { initGallery } from './gallery.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,6 +31,7 @@ body.classList.add('is-loading');
 const perf = initPerf({ wide, reduced });
 initAnalytics();
 initNotice();
+initPromo();
 
 // Smooth scroll on capable desktops; phones and weaker machines keep native scrolling
 // (native scrolling is drawn by the browser itself, so it stays smooth even when the page is busy).

@@ -42,4 +42,12 @@ export const CONCEPTS = [
     href: './concepts/birds-in-the-sky/',
     hrefLabel: 'Open the interactive page ↗',
   },
+  {
+    title: 'Longshot',
+    note: 'A free sniper game that plays in your browser, built and designed by Simply. Read the wind, hold the scope, take the shot. Works on desktop and phone.',
+    type: 'image',
+    src: './concepts/longshot/screenshot.webp',
+    href: 'https://playlongshot.app',
+    hrefLabel: 'Play Longshot ↗',
+  },
 ];
