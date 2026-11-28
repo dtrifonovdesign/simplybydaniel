@@ -13,7 +13,7 @@ export function track(name, data) {
   else queue.push([name, data]);
 }
 
-export function initAnalytics({ sections = ['process', 'case-studies', 'about', 'contact'], prefix = 'view-' } = {}) {
+export function initAnalytics({ sections = ['work', 'about', 'contact'], prefix = 'view-' } = {}) {
   if (!WEBSITE_ID) return;
   const s = document.createElement('script');
   s.defer = true;

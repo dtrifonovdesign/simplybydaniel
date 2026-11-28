@@ -1,0 +1,79 @@
+/* Portfolio page: an ink room for the 3D ring, then a plain list of every project. */
+body.theme-ink { overflow-x: clip; }
+
+.orbit { position: relative; height: 100svh; }
+.orbit__stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: radial-gradient(ellipse 70% 55% at 50% 46%, #35302A 0%, var(--ink) 72%);
+}
+#ring { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity 900ms var(--ease-out); }
+.orbit.is-ready #ring { opacity: 1; }
+
+.orbit__head { position: absolute; left: var(--gutter); top: 88px; display: grid; gap: 6px; pointer-events: none; }
+.orbit__head h1 { font-size: var(--fs-h2); }
+.orbit__head p { font-size: var(--fs-small); color: var(--text-muted); }
+
+.orbit__info {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: grid; justify-items: center; gap: 8px; text-align: center;
+  padding: 36px var(--gutter) max(14px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(26, 24, 22, .86) 34%, var(--ink));
+  pointer-events: none;
+}
+.orbit__info > * { pointer-events: auto; max-width: 100%; }
+.orbit__kind { color: var(--brass); }
+.orbit__title { font-size: var(--fs-h3); }
+.orbit__note { font-size: var(--fs-small); max-width: 62ch; min-height: 3.2em; }
+.orbit__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); min-height: 44px; }
+.orbit__info.is-new .orbit__kind, .orbit__info.is-new .orbit__title, .orbit__info.is-new .orbit__note { animation: info-in .5s var(--ease-out) both; }
+@keyframes info-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.orbit__bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); width: min(860px, 100%); margin-top: 4px; }
+.orbit__arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--cream); font: inherit; font-size: 1.15rem; cursor: pointer; transition: background-color .2s var(--ease-out), color .2s var(--ease-out); }
+.orbit__arrow:hover { background: var(--cream); color: var(--ink); }
+
+.orbit__names { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); padding-inline: 8%; }
+.orbit__names::-webkit-scrollbar { display: none; }
+.orbit__names button { flex: none; font: inherit; font-size: var(--fs-xs); font-weight: 500; color: var(--text-muted); background: transparent; border: 1px solid transparent; border-radius: var(--radius-pill); padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.orbit__names button:hover { color: var(--cream); }
+.orbit__names button[aria-current="true"] { color: var(--ink); background: var(--brass); }
+.orbit__foot { display: flex; gap: var(--space-4); font-size: var(--fs-xs); letter-spacing: .1em; color: var(--text-muted); }
+
+.all { padding-block: clamp(72px, 12vh, 128px); }
+.all__head { display: grid; gap: var(--space-3); margin-bottom: var(--space-7); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--space-5); }
+.tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: rgba(244, 238, 227, .04); }
+.tile img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.tile__body { display: flex; flex-direction: column; gap: 8px; padding: var(--space-5); flex: 1; }
+.tile__body p:not(.eyebrow) { font-size: var(--fs-small); }
+.tile__links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); }
+
+.end { display: grid; justify-items: center; gap: var(--space-5); text-align: center; padding-block: 0 clamp(72px, 12vh, 128px); }
+
+.viewer { width: min(1120px, calc(100vw - 24px)); max-width: none; max-height: calc(100svh - 24px); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--ink); color: var(--cream); }
+.viewer::backdrop { background: rgba(10, 9, 8, .8); backdrop-filter: blur(6px); }
+.viewer__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.viewer__bar h2 { font-size: var(--fs-h4); }
+.viewer__stage video, .viewer__stage img { display: block; width: 100%; max-height: calc(100svh - 130px); object-fit: contain; border-radius: var(--radius-sm); }
+
+/* Reduced motion or no WebGL: the list is the page */
+.no-ring .orbit { display: none; }
+.no-ring .all { padding-top: 120px; }
+
+/* Desktop: a tighter text block, so the screens get the height */
+@media (min-width: 860px) {
+  .orbit__info { gap: 4px; padding-top: 18px; }
+  .orbit__note { max-width: 100ch; min-height: 1.6em; }
+  .orbit__links { margin-top: 4px; }
+}
+
+@media (max-width: 859px) {
+  .orbit__head { top: 78px; }
+  .orbit__head h1 { font-size: 1.6rem; }
+  .orbit__note { min-height: 4.8em; }
+}
+/* Short screens (a phone held sideways): drop the extras so the screens keep their room */
+@media (max-height: 560px) {
+  .orbit__head, .orbit__note, .orbit__foot { display: none; }
+  .orbit__info { gap: 4px; padding-top: 20px; }
+}

@@ -103,10 +103,6 @@
 
   <canvas id="stage" aria-hidden="true"></canvas>
 
-  <nav class="trail" id="trail" aria-label="Process progress">
-    <ol></ol>
-  </nav>
-
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a class="logo-lockup" href="#top" aria-label="Simply home" style="--logo-size: 28px">
@@ -117,6 +113,7 @@
         <span class="wordmark">Simply</span>
       </a>
       <nav class="nav__links" aria-label="Main">
+        <a class="nav__keep" href="./portfolio/" data-track="nav-portfolio">Portfolio</a>
         <a class="btn btn--primary" href="./book/" data-track="cta-nav-book">Book a call</a>
       </nav>
     </div>
@@ -156,142 +153,36 @@
       </div>
     </section>
 
-    <!-- Case studies -->
-    <section class="cases section" id="case-studies" data-pose="cases">
-      <div class="container cases__grid">
-        <div class="half">
-          <p class="eyebrow reveal">Case studies</p>
-          <h2 class="reveal" style="--i:1">The first project is live.</h2>
-          <p class="lead reveal" style="--i:2">Each project gets its own page, with the sketches, the decisions and a closer look at how it was built. More are on their way.</p>
-          <ul class="case-list">
-            <li class="reveal" style="--i:3"><a class="card card--case" href="./case-studies/briks/" data-track="case-briks-open"><span class="eyebrow">Case study 01</span><b>Briks Contracting</b><span class="card__meta">Brand identity and website for a premium flooring company in Minnesota</span><span class="card__go">Read the case study <i aria-hidden="true">→</i></span></a></li>
-            <li class="card reveal" style="--i:4"><span class="eyebrow">Case study 02</span><b>Coming soon</b></li>
-            <li class="card reveal" style="--i:5"><span class="eyebrow">Case study 03</span><b>Coming soon</b></li>
-          </ul>
+    <!-- Work -->
+    <section class="work section" id="work" data-pose="cases">
+      <div class="container work__grid">
+        <div class="work__copy">
+          <p class="eyebrow reveal">Portfolio</p>
+          <h2 class="reveal" style="--i:1">Come see my work.</h2>
+          <p class="lead reveal" style="--i:2">Websites, brands and a few experiments, all in one place.</p>
+          <a class="btn btn--primary work__btn reveal" style="--i:3" href="./portfolio/" data-track="work-portfolio">See my portfolio <i aria-hidden="true">→</i></a>
         </div>
-        <aside class="concepts" aria-labelledby="concepts-h">
-          <p class="eyebrow reveal">Practice work</p>
-          <h2 class="reveal" id="concepts-h" style="--i:1">Concept Redesigns</h2>
-          <p class="lead reveal" style="--i:2">Unofficial takes on brands I admire, made to try out ideas.</p>
-          <button class="concept-open reveal" style="--i:3" type="button" id="open-gallery" aria-haspopup="dialog">
-            <span class="concept-open__thumbs" aria-hidden="true">
-              <span class="concept-open__t concept-open__t--honda"><img src="./concepts/honda/poster.webp" alt="" width="1000" height="625" loading="lazy" decoding="async" /></span>
-              <span class="concept-open__t concept-open__t--coke"><img src="./concepts/coca-cola/screenshot.webp" alt="" width="1600" height="1012" loading="lazy" decoding="async" /></span>
-            </span>
-            <span class="concept-open__meta"><b>Open the gallery</b><span class="card__meta" id="concept-count">2 designs</span></span>
-            <i class="concept-open__go" aria-hidden="true">→</i>
-          </button>
-        </aside>
+        <ul class="sites">
+            <li class="reveal" style="--i:4">
+              <a class="site" href="https://briksco.com" target="_blank" rel="noopener" data-track="home-site-briks">
+                <img src="./portfolio/briks/screenshot.webp" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+                <span class="site__txt"><b>Briks Contracting</b><span>Brand and website</span><span class="site__url">briksco.com <i aria-hidden="true">↗</i></span></span>
+              </a>
+            </li>
+            <li class="reveal" style="--i:5">
+              <a class="site" href="https://gregstilepro.com" target="_blank" rel="noopener" data-track="home-site-ge-tile">
+                <img src="./portfolio/ge-tile/screenshot.webp" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+                <span class="site__txt"><b>G&amp;E Tile and Flooring</b><span>Website</span><span class="site__url">gregstilepro.com <i aria-hidden="true">↗</i></span></span>
+              </a>
+            </li>
+            <li class="reveal" style="--i:6">
+              <a class="site" href="https://menainfluence.simplyfordevs.com" target="_blank" rel="noopener" data-track="home-site-mena-influence">
+                <img src="./portfolio/mena-influence/screenshot.webp" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+                <span class="site__txt"><b>Shifting Influence</b><span>Interactive data concept</span><span class="site__url">menainfluence.simplyfordevs.com <i aria-hidden="true">↗</i></span></span>
+              </a>
+            </li>
+        </ul>
       </div>
-    </section>
-
-    <dialog class="gallery" id="gallery" aria-label="Concept work gallery" data-lenis-prevent>
-      <div class="gallery__bar">
-        <p class="gallery__count" aria-live="polite"></p>
-        <button class="gallery__close" type="button" aria-label="Close the gallery">Close</button>
-      </div>
-      <div class="gallery__main">
-        <button class="gallery__arrow gallery__prev" type="button" aria-label="Previous design"><span aria-hidden="true">←</span></button>
-        <div class="gallery__stage" aria-live="polite"></div>
-        <button class="gallery__arrow gallery__next" type="button" aria-label="Next design"><span aria-hidden="true">→</span></button>
-      </div>
-      <div class="gallery__cap">
-        <div><h3 class="gallery__title"></h3><p class="gallery__note"></p></div>
-        <a class="gallery__full" href="#" target="_blank" rel="noopener">Open full page ↗</a>
-      </div>
-      <div class="gallery__dots" role="group" aria-label="Choose a design"></div>
-    </dialog>
-
-    <!-- Process -->
-    <section class="process" id="process">
-      <div class="path-pin" id="path-pin"><div class="path-stage">
-      <div class="container process__head">
-        <h2 class="reveal" style="--i:1">The Simply Process</h2>
-        <p class="lead reveal" style="--i:2">Six steps, one path. Follow it, or jump to any stop.</p>
-        <div class="path reveal" style="--i:3" id="path">
-          <svg viewBox="0 0 900 170" role="group" aria-label="The six steps of the process">
-            <path class="path__line" d="M24 110 C 120 20, 210 150, 320 92 S 500 20, 580 88 S 760 150, 876 56" />
-          </svg>
-        </div>
-      </div></div></div>
-
-      <article class="step" data-pose="p1">
-        <div class="container"><div class="step__body">
-          <h3 class="step__title reveal"><span class="step__num">01</span>Words</h3>
-          <p class="reveal" style="--i:2">Before any brief even begins, I ask for some words to describe the company. Those words then help form the brief.</p>
-          <div class="chips reveal" style="--i:3">
-            <span>Calm</span><span>Crafted</span><span>Trustworthy</span><span>Warm</span><span>Premium</span><span>Clear</span>
-          </div>
-        </div></div>
-      </article>
-
-      <article class="step" data-pose="p2" style="--step-h: 240vh">
-        <div class="container"><div class="step__body">
-          <h3 class="step__title reveal"><span class="step__num">02</span>Research</h3>
-          <p class="reveal" style="--i:2">I look at similar brands and see what elements could work well with the project. Those elements eventually come to form your brand, along with my personal flair.</p>
-          <p class="refs__label reveal" style="--i:3">Three brands with a similar feel</p>
-          <div class="refs reveal" style="--i:4">
-            <figure class="brand-card">
-              <div class="brand-card__logo"><svg viewBox="0 0 48 48" role="img" aria-label="Fieldnote logo: a brass ring around a dark dot"><circle cx="24" cy="24" r="16" fill="var(--brass)"/><circle cx="24" cy="24" r="7" fill="var(--ink)"/></svg></div>
-              <b>Fieldnote</b>
-              <span class="brand-card__tag">Warm · handmade</span>
-              <div class="brand-card__dots"><i style="background:#E8D9BD"></i><i style="background:#B8935A"></i><i style="background:#5C554B"></i></div>
-              <figcaption>Loves: the quiet palette</figcaption>
-            </figure>
-            <figure class="brand-card">
-              <div class="brand-card__logo"><svg viewBox="0 0 48 48" role="img" aria-label="Oak and Rye logo: a cream arch with a dark doorway"><path d="M10 38V22a14 14 0 0 1 28 0v16Z" fill="var(--cream)"/><rect x="19" y="26" width="10" height="12" rx="5" fill="var(--ink)"/></svg></div>
-              <b>Oak &amp; Rye</b>
-              <span class="brand-card__tag">Calm · established</span>
-              <div class="brand-card__dots"><i style="background:#F4EEE3"></i><i style="background:#3D3832"></i><i style="background:#B8935A"></i></div>
-              <figcaption>Loves: the soft arch</figcaption>
-            </figure>
-            <figure class="brand-card">
-              <div class="brand-card__logo"><svg viewBox="0 0 48 48" role="img" aria-label="Lumen logo: a brass leaf shape with a dark stem"><path d="M10 38C10 20 20 10 38 10c0 18-10 28-28 28Z" fill="var(--brass)"/><path d="M10 38 30 18" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg></div>
-              <b>Lumen</b>
-              <span class="brand-card__tag">Clear · modern</span>
-              <div class="brand-card__dots"><i style="background:#EBE3D3"></i><i style="background:#1A1816"></i><i style="background:#B8935A"></i></div>
-              <figcaption>Loves: one clear shape</figcaption>
-            </figure>
-          </div>
-        </div></div>
-      </article>
-
-      <article class="step" data-pose="p3" style="--step-h: 380vh">
-        <div class="container"><div class="step__body">
-          <h3 class="step__title reveal"><span class="step__num">03</span>Sketch</h3>
-          <p class="reveal" style="--i:2">Logos get drawn by hand, dozens of them. The best ideas are usually the simplest ones, and they show up on paper before they show up on a screen.</p>
-          <div class="chips reveal" style="--i:3"><span>Rough shapes</span><span>Two halves</span><span>The gap decided</span><span>Soft corners</span></div>
-        </div></div>
-      </article>
-
-      <article class="step" data-pose="p4" style="--step-h: 300vh">
-        <div class="container"><div class="step__body">
-          <h3 class="step__title reveal"><span class="step__num">04</span>Digital design</h3>
-          <p class="reveal" style="--i:2">I use my sketches to refine the design digitally. Exact geometry, with better mock-ups.</p>
-          <div class="chips reveal" style="--i:3"><span>Exact curves</span><span>8-unit gap</span><span>Soft corners</span><span>Anchor points</span></div>
-        </div></div>
-      </article>
-
-      <article class="step" data-pose="p5" style="--step-h: 300vh">
-        <div class="container"><div class="step__body">
-          <h3 class="step__title reveal"><span class="step__num">05</span>Finish</h3>
-          <p class="reveal" style="--i:2">The final marks get cleaned up and exported in every format a brand needs: color, reversed, one-color and app icon.</p>
-          <div class="chips chips--files reveal" style="--i:3">
-            <span>mark.svg</span><span>mark-reversed.svg</span><span>mono-ink.svg</span><span>app-icon.svg</span><span>favicon.ico</span><span>logo@2x.png</span><span>brand-kit.pdf</span>
-          </div>
-        </div></div>
-      </article>
-
-      <article class="step" data-pose="p6" data-lit-at="0.72" style="--step-h: 320vh">
-        <div class="container"><div class="step__body">
-          <h3 class="step__title reveal"><span class="step__num">06</span>System</h3>
-          <p class="reveal" style="--i:2">Colors, typefaces and one clear message. A tagline only if the brand needs one.</p>
-          <div class="system reveal" style="--i:3">
-            <div class="swatches" role="img" aria-label="Colour palette: cream, sand, brass and charcoal"><i style="background:#F4EEE3"></i><i style="background:#EBE3D3"></i><i style="background:#B8935A"></i><i style="background:#3D3832"></i></div>
-            <p class="aa"><span aria-hidden="true">Aa</span> <small>Bricolage · Figtree</small></p>
-          </div>
-        </div></div>
-      </article>
     </section>
 
     <!-- About -->
@@ -349,7 +240,7 @@
         </svg>
         <span class="wordmark">Simply</span>
       </a>
-      <p class="small">© 2026 Simply by Daniel · <a href="./audit/">Brand audit</a> · <a href="./faq/">Questions</a> · <a href="./privacy/">Privacy</a> · <a href="https://www.linkedin.com/company/143992015" target="_blank" rel="me noopener">LinkedIn</a> · <a href="https://www.instagram.com/simplybydaniel/" target="_blank" rel="me noopener">Instagram</a></p>
+      <p class="small">© 2026 Simply by Daniel · <a href="./portfolio/">Portfolio</a> · <a href="./audit/">Brand audit</a> · <a href="./faq/">Questions</a> · <a href="./privacy/">Privacy</a> · <a href="https://www.linkedin.com/company/143992015" target="_blank" rel="me noopener">LinkedIn</a> · <a href="https://www.instagram.com/simplybydaniel/" target="_blank" rel="me noopener">Instagram</a></p>
       <p class="small footer__about">Simply is a brand and website design practice in Minnesota, run by Daniel. Logos, brand kits and websites, built together and delivered within 2 weeks.</p>
     </div>
   </footer>

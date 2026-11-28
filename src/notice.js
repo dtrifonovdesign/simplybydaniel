@@ -3,6 +3,7 @@ const KEY = 'simply-notice';
 
 export function initNotice() {
   try { if (localStorage.getItem(KEY)) return; } catch (e) { /* storage blocked: show it every visit */ }
+  document.body.dataset.notice = 'open'; // set now, so other cards wait even before this one appears
   const box = document.createElement('div');
   box.className = 'notice';
   box.setAttribute('role', 'region');
@@ -11,7 +12,7 @@ export function initNotice() {
   const close = () => {
     try { localStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
     box.classList.remove('is-in');
-    setTimeout(() => box.remove(), 600);
+    setTimeout(() => { delete document.body.dataset.notice; box.remove(); }, 600);
   };
   box.querySelector('button').addEventListener('click', close);
   const show = () => { document.body.appendChild(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-in'))); };

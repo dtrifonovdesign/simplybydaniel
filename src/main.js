@@ -3,8 +3,6 @@ import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { createScene } from './scene.js';
-import { createSketch } from './sketch.js';
-import { createDigital } from './digital.js';
 import { initCursor } from './cursor.js';
 import { initFeatures } from './features.js';
 import { initPerf } from './perf.js';
@@ -12,7 +10,6 @@ import { scroll, updateScroll } from './scroll.js';
 import { initAnalytics } from './analytics.js';
 import { initNotice } from './notice.js';
 import { initPromo } from './promo.js';
-import { initGallery } from './gallery.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = window.matchMedia('(min-width: 860px)').matches;
@@ -32,6 +29,9 @@ const perf = initPerf({ wide, reduced });
 initAnalytics();
 initNotice();
 initPromo();
+// Old gallery links (/?gallery=vindra) now live on the portfolio page.
+const oldGallery = new URLSearchParams(location.search).get('gallery');
+if (oldGallery !== null) location.replace('./portfolio/?project=' + encodeURIComponent(oldGallery));
 
 // Smooth scroll on capable desktops; phones and weaker machines keep native scrolling
 // (native scrolling is drawn by the browser itself, so it stays smooth even when the page is busy).
@@ -55,7 +55,6 @@ perf.onChange((cfg) => {
   if (!cfg.lenis && lenis) { lenis.destroy(); lenis = null; }
 });
 
-let features = null;
 // Phones: the About pose belongs to the picture at the top of the section, not the whole (tall) section,
 // so the mark is already in place when Daniel scrolls into view instead of still travelling.
 if (!wide) {
@@ -64,27 +63,15 @@ if (!wide) {
   if (fig && sec) { fig.dataset.pose = 'about'; sec.removeAttribute('data-pose'); }
 }
 const anchorEls = [...document.querySelectorAll('[data-pose]')];
-const remeasure = () => { stage && stage.measure(anchorEls); features && features.measure(); };
+const remeasure = () => { stage && stage.measure(anchorEls); };
 const onResize = () => { stage && stage.resize(); remeasure(); };
 window.addEventListener('resize', onResize);
 if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
 document.fonts?.ready.then(remeasure);
 remeasure();
 
-const cursor = initCursor({ fine, reduced });
-const sketch = createSketch();
-const digital = createDigital();
-const FILE_NAMES = ['app-icon.svg', 'mark.svg', 'mark-mono-ink.svg', 'mark-mono-cream.svg'];
-const fileLabels = FILE_NAMES.map((name) => {
-  const el = document.createElement('div');
-  el.className = 'file-label';
-  el.textContent = name;
-  el.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(el);
-  return el;
-});
-features = initFeatures({ getLenis: () => lenis, reduced, getStage: () => stage });
-initGallery({ getLenis: () => lenis, reduced, getCursor: () => cursor });
+initCursor({ fine, reduced });
+initFeatures({ getStage: () => stage });
 
 // Pointer (fine pointers only)
 if (fine) {
@@ -210,7 +197,6 @@ function arrowFrame(dt, sit) {
 
 // Main loop
 let last = performance.now();
-let wasDark = false;
 let wasScrolled = false;
 function frame(now) {
   requestAnimationFrame(frame);
@@ -224,23 +210,9 @@ function frame(now) {
   const scrolled = scroll.y > 24;
   if (scrolled !== wasScrolled) { nav.classList.toggle('is-scrolled', scrolled); wasScrolled = scrolled; }
   if (document.hidden) return;
-  features.fly(now);
   if (stage) {
-    stage.setTravel(features.travel());
     const v = stage.update(dt, scroll.ys, scroll.vel, now / 1000);
-    const dark = v.dark;
-    sketch.update(v, dark);
-    digital.update(v, dark);
     arrowFrame(dt, v.sit);
-    features.sync(v.tw);
-    fileLabels.forEach((el, i) => {
-      const pt = v.fileLabels[i];
-      if (!pt || pt.a < 0.35) { el.style.opacity = '0'; return; }
-      el.style.opacity = String(Math.min(1, (pt.a - 0.35) / 0.5));
-      el.style.transform = `translate(${pt.x}px, ${pt.y}px) translate(-50%, 0)`;
-    });
-    const isDark = wasDark ? dark > 0.42 : dark > 0.58;
-    if (isDark !== wasDark) { body.classList.toggle('theme-ink', isDark); wasDark = isDark; }
   }
 }
 requestAnimationFrame(frame);
@@ -253,7 +225,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const el = document.querySelector(id);
     if (!el) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(el, { offset: id === '#process' ? -20 : 0, duration: 1.6 });
+    if (lenis) lenis.scrollTo(el, { duration: 1.6 });
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
 });
@@ -264,7 +236,7 @@ function finishIntro() {
   body.classList.remove('is-loading');
   loader.classList.add('is-done');
   lenis?.start();
-  features.measure(); // the page just became its real height
+  remeasure(); // the page just became its real height
   setTimeout(() => loader.remove(), 1000);
 }
 

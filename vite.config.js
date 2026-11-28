@@ -18,7 +18,7 @@ const publicFolders = {
   },
 };
 
-// Two pages are built: the home page and each case study (case-studies/<name>/index.html).
+// Built pages: the home page, the portfolio and each case study (case-studies/<name>/index.html).
 export default defineConfig({
   base: './',
   plugins: [publicFolders],
@@ -27,6 +27,7 @@ export default defineConfig({
       input: {
         main: path.resolve('index.html'),
         briks: path.resolve('case-studies/briks/index.html'),
+        portfolio: path.resolve('portfolio/index.html'),
       },
     },
   },

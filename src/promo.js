@@ -30,7 +30,7 @@ export function initPromo() {
   // Wait for the intro and for the privacy notice, so two cards never stack. On phones the card would cover
   // the hero buttons, so there it waits until the visitor has scrolled past the top.
   const small = window.matchMedia('(max-width: 700px)');
-  const ready = () => !document.body.classList.contains('is-loading') && !document.querySelector('.notice')
+  const ready = () => !document.body.classList.contains('is-loading') && !document.body.dataset.notice
     && (!small.matches || window.scrollY > window.innerHeight * 0.8);
   let shown = false;
   const check = () => {

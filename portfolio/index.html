@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Portfolio | Simply by Daniel</title>
+  <meta name="description" content="Websites, brands, concepts and a browser game designed by Daniel at Simply. Turn through the work in 3D and open any project." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://simplybydaniel.com/portfolio/" />
+  <meta name="theme-color" content="#1A1816" />
+  <link rel="icon" href="https://simplybydaniel.com/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="https://simplybydaniel.com/favicon.svg" />
+  <link rel="apple-touch-icon" href="https://simplybydaniel.com/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Simply by Daniel" />
+  <meta property="og:url" content="https://simplybydaniel.com/portfolio/" />
+  <meta property="og:title" content="Portfolio | Simply by Daniel" />
+  <meta property="og:description" content="Websites, brands, concepts and a browser game designed by Daniel at Simply." />
+  <meta property="og:image" content="https://simplybydaniel.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>html, body { margin: 0; background: #1A1816; color: #F4EEE3; }</style>
+</head>
+<body class="theme-ink">
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="logo-lockup" href="../" aria-label="Simply home" style="--logo-size: 28px">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path class="mark-top" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" />
+          <path class="mark-bottom" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" />
+        </svg>
+        <span class="wordmark">Simply</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a class="nav__keep" href="../">Home</a>
+        <a class="btn btn--primary" href="../book/" data-track="cta-portfolio-nav-book">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="orbit" id="orbit" aria-label="Projects in 3D">
+      <div class="orbit__stage">
+        <canvas id="ring" aria-hidden="true"></canvas>
+        <div class="orbit__head">
+          <h1>Portfolio</h1>
+          <p>Scroll or drag to turn the ring.</p>
+        </div>
+        <div class="orbit__info">
+          <p class="eyebrow orbit__kind"></p>
+          <h2 class="orbit__title" aria-live="polite"></h2>
+          <p class="orbit__note"></p>
+          <div class="orbit__links"></div>
+          <div class="orbit__bar">
+            <button class="orbit__arrow" type="button" data-dir="-1" aria-label="Previous project">←</button>
+            <div class="orbit__names" role="group" aria-label="Choose a project"></div>
+            <button class="orbit__arrow" type="button" data-dir="1" aria-label="Next project">→</button>
+          </div>
+          <p class="orbit__foot"><span class="orbit__count"></span><a class="orbit__all" href="#all-projects">See them all</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="all" id="all-projects" aria-labelledby="all-h">
+      <div class="container">
+        <div class="all__head"><h2 id="all-h">All projects</h2></div>
+        <ul class="grid" id="grid"></ul>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="container end__inner">
+        <h2>Let's make something Simply.</h2>
+        <a class="btn btn--primary" href="../book/" data-track="cta-portfolio-end-book">Book a call</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-label="Project preview">
+    <div class="viewer__bar"><h2></h2><button class="btn btn--secondary" type="button">Close</button></div>
+    <div class="viewer__stage"></div>
+  </dialog>
+
+  <noscript><p style="padding:120px 24px;text-align:center">The portfolio needs JavaScript. Please turn it on, or see <a href="../case-studies/briks/">the Briks case study</a>.</p></noscript>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="small">© 2026 Simply by Daniel · <a href="../">Home</a> · <a href="../audit/">Brand audit</a> · <a href="../faq/">Questions</a> · <a href="../privacy/">Privacy</a> · <a href="https://www.linkedin.com/company/143992015" target="_blank" rel="me noopener">LinkedIn</a> · <a href="https://www.instagram.com/simplybydaniel/" target="_blank" rel="me noopener">Instagram</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/portfolio/main.js"></script>
+</body>
+</html>

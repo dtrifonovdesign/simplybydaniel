@@ -83,10 +83,10 @@ export const poses = {
   p6: { x: -0.46, y: 0, s: 1.0, ry: TAU + 0.1, rx: 0, ty: 1.4, by: -1.5, dark: 1, m: { ...MP, a: 0 },
     from: { pose: 'p5', a: 1 } },
 
-  // Case studies: the halves sit apart like an open book, waiting.
-  cases: { x: 0.62, y: 0.05, s: 0.85, ry: TAU + 0.25, a: 0.3,
-    tx: 0.7, ty: 0.95, try: -0.6, bx: -0.2, by: -0.95, bry: 0.6,
-    m: { x: 0, y: 0.55, s: 1, a: 0.22 } },
+  // Portfolio: the halves part to the top and bottom, clear of the button and the three sites.
+  cases: { x: 0, y: 0, s: 0.85, ry: TAU + 0.25, a: 0.3,
+    tx: 0.5, ty: 2.1, try: -0.6, bx: -0.5, by: -2.1, bry: 0.6,
+    m: { x: 0, y: 0.55, s: 1, a: 0.22, tx: 0.7, ty: 0.95, bx: -0.2, by: -0.95 } },
 
   // About: small and out of the way, still watching the cursor.
   about: { x: -0.48, y: -0.42, s: 0.66, rx: 0.05, ry: TAU - 0.18, pull: 0.8, sitB: 1,
