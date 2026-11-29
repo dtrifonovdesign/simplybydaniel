@@ -88,6 +88,6 @@ export const PROJECTS = [
     note: 'A louder, friendlier homepage. Unofficial concept, not affiliated with Coca-Cola.',
     image: '../concepts/coca-cola/screenshot.webp',
     cover: './coca-cola/cover.webp',
-    links: [{ label: 'See the full design', view: 'image', src: '../concepts/coca-cola/screenshot.webp' }],
+    links: [{ label: 'Try the page', href: '../concepts/coca-cola/' }],
   },
 ];
