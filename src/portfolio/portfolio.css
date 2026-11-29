@@ -80,3 +80,8 @@ body.theme-ink { overflow-x: clip; }
   .orbit__head, .orbit__note, .orbit__foot { display: none; }
   .orbit__info { gap: 4px; padding-top: 20px; }
 }
+
+/* Phones: the menu has a second row, so the heading starts below it */
+@media (max-width: 559px) {
+  .orbit__head { top: 116px; }
+}
