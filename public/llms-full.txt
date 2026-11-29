@@ -1,6 +1,6 @@
 # Simply by Daniel (full version)
 
-> Simply by Daniel is a brand and website design practice in Minnesota, run by Daniel. It makes logos, brand kits and websites for companies that want one clear identity. Tagline: "Brands, made simply." A brand and website built together are delivered within 2 weeks.
+> Simply by Daniel is a brand and website design practice in Minnesota, run by Daniel. It makes logos, brand kits and websites for companies that want one clear identity. Tagline: "Brands, made simply." A brand and website built together are usually delivered in about 2 weeks.
 
 Site: https://simplybydaniel.com/
 Short version of this file: https://simplybydaniel.com/llms.txt
@@ -9,7 +9,7 @@ Short version of this file: https://simplybydaniel.com/llms.txt
 - Logo design: a custom logo, drawn by hand first, then built as exact vector artwork.
 - Brand kits: colours, typefaces, one clear message and usage rules, with every logo file a brand needs.
 - Website design: a custom-designed website that matches the brand.
-- Brand and website together: the identity and the website are designed as one system and delivered within 2 weeks.
+- Brand and website together: the identity and the website are designed as one system and usually delivered in about 2 weeks.
 - Free brand audit: an eight-question, one-minute check of how a business shows up online. It gives a score and a fix list, and Daniel records a short walkthrough of the business's brand and site.
 
 ## Who it is for
@@ -28,7 +28,7 @@ https://simplybydaniel.com/audit/ asks eight plain questions in four areas: Foun
 
 ## Questions and answers
 - What is Simply by Daniel? A brand and website design practice in Minnesota that makes logos, brand kits and websites for companies that want one clear identity.
-- How long does a brand and website take? A brand and website built together are delivered within 2 weeks.
+- How long does a brand and website take? A brand and website built together are usually delivered in about 2 weeks.
 - What is in a brand kit? Colours, typefaces, one clear message and usage rules, with the logo files a brand needs.
 - What is the difference between a logo and a brand identity? A logo is one mark. A brand identity is the whole system around it: colours, typefaces, a clear message and rules for using them.
 - Where is Simply based? Minnesota. Projects from anywhere are welcome.
