@@ -324,3 +324,10 @@ html.fx-off .arrow-overlay g { filter: none !important; }
 .statement__cta { margin-top: var(--space-5); }
 .contact__inner .lead a { color: inherit; }
 .hero__copy .display { text-wrap: balance; }
+
+/* Phones: the mark alone, so every menu link fits on one line */
+@media (max-width: 559px) {
+  .nav__inner .logo-lockup .wordmark { display: none; }
+  .nav__links { gap: 14px; }
+  .nav__links .btn { white-space: nowrap; min-height: 40px; padding: 8px 16px; font-size: 14px; }
+}

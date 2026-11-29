@@ -356,3 +356,12 @@ body.gl-on .slot .css-plank { visibility: hidden; }
 .footer__inner .logo-lockup { flex: none; }
 .footer__inner .small { flex: 1 1 220px; min-width: 0; }
 @media (max-width: 700px) { .footer__inner { flex-direction: column; align-items: flex-start; } .footer__inner .small { flex: none; } }
+
+/* Phones: no room for every link. The logos already lead to the portfolio. */
+@media (max-width: 559px) {
+  .nav__links a:not(.btn):not([data-track="nav-process"]) { display: none; }
+}
+
+@media (max-width: 379px) {
+  .cs-navlogo i, .cs-navlogo__briks { display: none; }
+}
