@@ -17,11 +17,14 @@ body.theme-ink { overflow-x: clip; }
   position: absolute; left: 0; right: 0; bottom: 0;
   display: grid; justify-items: center; gap: 8px; text-align: center;
   padding: 36px var(--gutter) max(14px, env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, rgba(26, 24, 22, .86) 34%, var(--ink));
+  background: linear-gradient(transparent, rgba(26, 24, 22, .94) 28px, var(--ink) 55%);
+  text-shadow: 0 1px 2px rgba(10, 9, 8, .9), 0 0 14px rgba(10, 9, 8, .85);
   pointer-events: none;
 }
 .orbit__info > * { pointer-events: auto; max-width: 100%; }
-.orbit__kind { color: var(--brass); }
+.orbit__kind { color: #D9B47A; }
+.orbit__info .btn { text-shadow: none; }
+.orbit__names button[aria-current="true"] { text-shadow: none; }
 .orbit__title { font-size: var(--fs-h3); }
 .orbit__note { font-size: var(--fs-small); max-width: 62ch; min-height: 3.2em; }
 .orbit__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); min-height: 44px; }

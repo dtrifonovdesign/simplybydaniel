@@ -85,7 +85,7 @@ export function createRing(canvas, projects, { small, onReady }) {
     const front = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: placeholder, alphaMap: corners, transparent: true, toneMapped: false }));
     front.userData.index = i;
     const back = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#2A2622', alphaMap: corners, transparent: true, side: THREE.BackSide, opacity: 0.85, depthWrite: false }));
-    const mirror = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: placeholder, alphaMap: fade, transparent: true, opacity: 0.16, depthWrite: false, toneMapped: false }));
+    const mirror = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: placeholder, alphaMap: fade, transparent: true, opacity: 0.1, depthWrite: false, toneMapped: false }));
     mirror.scale.y = -1;
     mirror.position.y = -H - 0.14;
     card.add(front, back, mirror);
@@ -102,7 +102,7 @@ export function createRing(canvas, projects, { small, onReady }) {
       if (++loaded === projects.length) onReady?.();
     };
     img.onerror = () => { if (++loaded === projects.length) onReady?.(); };
-    img.src = project.image;
+    img.src = project.cover || project.image;
 
     const screen = { project, holder, card, front, back, mirror, still: placeholder, video: null, lift: 0 };
     return screen;
@@ -147,7 +147,7 @@ export function createRing(canvas, projects, { small, onReady }) {
   function resize(width, height, free) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    const freeH = Math.max(160, free.bottom - free.top);
+    const freeH = Math.max(90, free.bottom - free.top);
     const target = small ? Math.min(width * 0.86, freeH * 0.74 * (W / H)) : Math.min(width * 0.56, freeH * (W / H));
     const centre = free.top + freeH * (small ? 0.63 : 0.5);
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));

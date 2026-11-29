@@ -115,7 +115,9 @@ if (!ring) {
     // The info block changes height with the text, so reserve room for the tallest one.
     const reserve = info.box.offsetHeight;
     // On desktop the heading sits off to the side, so the screens only have to leave room for the mark.
-    ring.resize(w, h, { top: small ? head.offsetTop + head.offsetHeight : clamp(h * 0.205, 164, 200), bottom: h - reserve });
+    // On short screens the heading is hidden, so the screens can start just under the nav.
+    const top = !head.offsetHeight ? 76 : small ? head.offsetTop + head.offsetHeight : clamp(h * 0.205, 164, 200);
+    ring.resize(w, h, { top, bottom: h - reserve - 8 }); // keep the text clear of the pictures
   }
 
   function show(i) {
