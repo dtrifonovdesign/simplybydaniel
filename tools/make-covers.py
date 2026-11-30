@@ -128,4 +128,9 @@ save(card, 'birds-in-the-sky')
 shot = load(f'{PUB}/concepts/coca-cola/screenshot.webp')
 ImageDraw.Draw(shot).rectangle((200, 320, 385, 500), fill=shot.getpixel((395, 505)))  # hide the half-cut blurb
 save(shot.crop((230, 185, 1382, 905)).resize((W, H), Image.LANCZOS), 'coca-cola')
+# Pasha's Home Watch: the stacked logo on its navy
+logo = load(os.path.expanduser('~/.claude/pashas-home-watch/logo-kit/png/pashas-home-watch-stacked-on-dark.png'))
+logo = logo.crop(logo.getbbox())
+card = Image.new('RGBA', (W, H), '#162A43')
+save(centre(card, logo, round(logo.width * 640 / logo.height)), 'pashas-home-watch')
 print('covers written')

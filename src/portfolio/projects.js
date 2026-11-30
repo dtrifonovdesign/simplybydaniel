@@ -28,6 +28,15 @@ export const PROJECTS = [
     links: [{ label: 'Visit gregstilepro.com ↗', href: 'https://gregstilepro.com' }],
   },
   {
+    id: 'pashas-home-watch',
+    title: 'Pasha’s Home Watch',
+    kind: 'Brand and website',
+    note: 'A logo and website for a home check-up business near Chanhassen, with a smiling bald eagle and a map of the area it serves.',
+    image: './pashas-home-watch/screenshot.webp',
+    cover: './pashas-home-watch/cover.webp',
+    links: [{ label: 'Visit pashahw.com ↗', href: 'https://pashahw.com' }],
+  },
+  {
     id: 'mena-influence',
     title: 'Shifting Influence',
     kind: 'Interactive data concept',
