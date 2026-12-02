@@ -56,15 +56,19 @@
             <div class="orbit__names" role="group" aria-label="Choose a project"></div>
             <button class="orbit__arrow" type="button" data-dir="1" aria-label="Next project">→</button>
           </div>
-          <p class="orbit__foot"><span class="orbit__count"></span><a class="orbit__all" href="#all-projects">See them all</a></p>
+          <p class="orbit__foot"><span class="orbit__count"></span><button class="orbit__all" type="button" aria-haspopup="true" aria-controls="topdown">Top-down view</button></p>
         </div>
       </div>
     </section>
 
-    <section class="all" id="all-projects" aria-labelledby="all-h">
+    <section class="topdown" id="topdown" aria-label="All projects, top down" hidden>
       <div class="container">
-        <div class="all__head"><h2 id="all-h">All projects</h2></div>
-        <ul class="grid" id="grid"></ul>
+        <div class="topdown__head">
+          <h2>All projects</h2>
+          <div class="topdown__chips" role="group" aria-label="Show by type"></div>
+          <button class="btn btn--secondary topdown__close" type="button">Back to the ring</button>
+        </div>
+        <div class="topdown__groups" id="grid"></div>
       </div>
     </section>
 

@@ -13,7 +13,7 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const wrap = (i) => ((i % N) + N) % N;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-initAnalytics({ sections: ['all-projects'], prefix: 'view-' });
+initAnalytics({ sections: [], prefix: 'view-' });
 initNotice();
 
 const nav = document.getElementById('nav');
@@ -29,8 +29,13 @@ function linkHTML(p, l, cls) {
 }
 const buttons = (p) => p.links.map((l, i) => linkHTML(p, l, 'btn ' + (i ? 'btn--secondary' : 'btn--primary'))).join('');
 
-/* ---------- the plain list (always there: for scanning, search engines and screen readers) ---------- */
-document.getElementById('grid').innerHTML = PROJECTS.map((p) => `
+/* ---------- the top-down view: every project at once, grouped by type ---------- */
+const topdown = document.getElementById('topdown');
+// Three groups keep it short. Each project still shows its own type on its card.
+const GROUPS = { 'Brand and website': 'Client work', Website: 'Client work', 'Concept redesign': 'Redesigns' };
+const groupOf = (p) => GROUPS[p.kind] || 'Concepts and experiments';
+const kinds = ['Client work', 'Concepts and experiments', 'Redesigns'].filter((k) => PROJECTS.some((p) => groupOf(p) === k));
+const tile = (p) => `
   <li class="tile" id="p-${p.id}">
     <img src="${p.image}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async" width="1440" height="900" />
     <div class="tile__body">
@@ -39,7 +44,35 @@ document.getElementById('grid').innerHTML = PROJECTS.map((p) => `
       <p>${p.note}</p>
       <div class="tile__links">${buttons(p)}</div>
     </div>
-  </li>`).join('');
+  </li>`;
+document.getElementById('grid').innerHTML = kinds.map((k, n) => `
+  <section class="kind" data-kind="${n}" aria-labelledby="kind-${n}">
+    <h3 id="kind-${n}">${k} <span>${PROJECTS.filter((p) => groupOf(p) === k).length}</span></h3>
+    <ul class="grid">${PROJECTS.filter((p) => groupOf(p) === k).map(tile).join('')}</ul>
+  </section>`).join('');
+const chips = topdown.querySelector('.topdown__chips');
+chips.innerHTML = ['All', ...kinds].map((k, n) => `<button type="button" data-kind="${n - 1}" aria-pressed="${n === 0}">${k}</button>`).join('');
+chips.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  chips.querySelectorAll('button').forEach((c) => c.setAttribute('aria-pressed', c === b));
+  topdown.querySelectorAll('.kind').forEach((g) => { g.hidden = b.dataset.kind !== '-1' && g.dataset.kind !== b.dataset.kind; });
+  track('portfolio-filter');
+});
+function openTopdown() {
+  topdown.hidden = false;
+  document.body.classList.add('is-topdown');
+  topdown.scrollTop = 0;
+  topdown.querySelector('.topdown__close').focus({ preventScroll: true });
+  track('portfolio-top-down');
+}
+function closeTopdown() {
+  topdown.hidden = true;
+  document.body.classList.remove('is-topdown');
+  orbit.querySelector('.orbit__all')?.focus({ preventScroll: true });
+}
+topdown.querySelector('.topdown__close').addEventListener('click', closeTopdown);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !topdown.hidden && !viewer.open && !document.body.classList.contains('no-ring')) closeTopdown(); });
 
 /* ---------- viewer for the video and the full image ---------- */
 const viewer = document.getElementById('viewer');
@@ -77,6 +110,7 @@ const wanted = PROJECTS.findIndex((p) => p.id === new URLSearchParams(location.s
 
 if (!ring) {
   document.body.classList.add('no-ring');
+  topdown.hidden = false; // no ring: the top-down view is the page
   if (wanted >= 0) document.getElementById('p-' + PROJECTS[wanted].id).scrollIntoView({ block: 'center' });
 } else {
   const info = {
@@ -221,7 +255,6 @@ if (!ring) {
 
   orbit.querySelector('.orbit__all').addEventListener('click', (e) => {
     e.preventDefault();
-    track('portfolio-see-all');
-    document.getElementById('all-projects').scrollIntoView({ behavior: 'smooth' });
+    openTopdown();
   });
 }
