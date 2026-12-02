@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pricing | Simply by Daniel</title>
+  <meta name="description" content="Website packages and care plans from Simply by Daniel, with base prices." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F4EEE3" />
+  <link rel="icon" href="https://simplybydaniel.com/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,0&display=swap" />
+  <style>
+    :root {
+      --cream: #F4EEE3; --sand: #EBE3D3; --ink: #1A1816; --ink-soft: #3D3832; --stone: #5C554B; --brass: #B8935A; --brass-deep: #8A6A36;
+      --card: #FBF8F2; --line: rgba(26, 24, 22, .14); --dot: #8C8579;
+      --r-md: 16px; --r-lg: 24px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: var(--cream); scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100svh; color: var(--ink-soft); font: 400 1.0625rem/1.6 "Figtree", system-ui, sans-serif; }
+    h1, h2, h3, h4 { font-family: "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); margin: 0; line-height: 1.08; letter-spacing: -.025em; font-weight: 600; }
+    h1 { font-size: clamp(2.4rem, 1.2rem + 5.4vw, 4.2rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); }
+    p { margin: 0; }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+    .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    .eyebrow { font: 600 .75rem/1 "Figtree", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+    .hint { font-size: .9375rem; color: var(--stone); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .top { padding: 22px 0; }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .home { display: inline-flex; align-items: center; gap: .2em; color: #1A1816; text-decoration: none; font: 600 28px/1 'Fraunces', Georgia, serif; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 0; letter-spacing: .03em; }
+    .home svg { width: 1em; height: 1em; flex: none; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 16px 30px; border: 0; border-radius: 999px; background: var(--ink); color: var(--cream); font: 600 1.0625rem/1 "Figtree", sans-serif; cursor: pointer; text-decoration: none; transition: transform .2s var(--ease), background-color .2s var(--ease); }
+    .btn:hover { transform: translateY(-1px); background: var(--ink-soft); }
+    .btn.quiet { min-height: 44px; padding: 12px 22px; font-size: .9375rem; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .btn.quiet:hover { background: var(--ink); color: var(--cream); }
+
+    main { padding-bottom: 72px; }
+    .intro { display: grid; gap: 16px; padding: clamp(8px, 3vh, 28px) 0 12px; }
+    .lead { font-size: 1.25rem; max-width: 52ch; }
+    section { padding-top: clamp(44px, 8vh, 72px); }
+    .head { display: grid; gap: 8px; margin-bottom: 22px; }
+
+    /* Terms you can hover, focus or tap to understand */
+    .term { all: unset; cursor: help; text-decoration: underline dotted var(--dot) 2px; text-underline-offset: 5px; color: inherit; border-radius: 4px; }
+    .term:hover, .term[aria-expanded="true"] { text-decoration-color: var(--ink); background: rgba(184, 147, 90, .16); }
+    .term:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .vip .term:hover, .vip .term[aria-expanded="true"] { text-decoration-color: var(--cream); background: rgba(244, 238, 227, .14); }
+    .vip .term { text-decoration-color: rgba(244, 238, 227, .55); }
+    .vip .term:focus-visible { outline-color: var(--cream); }
+
+    /* Websites: four columns that line up row for row, so the differences are what you see */
+    .sites { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); }
+    .site { display: flex; flex-direction: column; gap: 18px; background: var(--card); box-shadow: 0 0 0 1px var(--line); border-radius: var(--r-lg); padding: 24px; }
+    .site header { display: grid; gap: 6px; }
+    .site h3 { font-size: 1.4rem; }
+    .fit { color: var(--stone); font-size: .9375rem; min-height: 4.2em; }
+    .price { font: 600 2.4rem/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .price small { display: block; margin-top: 8px; font: 500 .875rem/1.2 "Figtree", sans-serif; letter-spacing: 0; color: var(--stone); }
+    .site dl { margin: 0; display: grid; border-top: 1px solid var(--line); }
+    .site dl > div { display: grid; gap: 2px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .site dt { font: 600 .75rem/1.2 "Figtree", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--stone); }
+    .site dd { margin: 0; color: var(--ink); font-weight: 500; }
+    .site dd.none { color: var(--stone); font-weight: 400; }
+    .site ul.perks { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 3px; font-weight: 500; }
+    .site ul.perks li::marker { color: var(--brass); }
+    .vip { background: var(--ink); box-shadow: none; color: rgba(244, 238, 227, .85); }
+    .vip h3, .vip .price, .vip dd { color: var(--cream); }
+    .vip .price { color: #E3C592; }
+    .vip .fit, .vip .price small, .vip dt { color: rgba(244, 238, 227, .66); }
+    .vip dl, .vip dl > div { border-color: rgba(244, 238, 227, .16); }
+    .tag { justify-self: start; font: 600 .6875rem/1 "Figtree", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: #E3C592; border-radius: 999px; padding: 6px 10px; }
+
+    /* Business VIP runs across the page, so its parts sit side by side */
+    .vip { margin-top: 14px; display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr); gap: 20px 44px; padding: 32px; align-items: start; }
+    .vip .fit { min-height: 0; }
+    .vip dl { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); column-gap: 28px; border-top: 0; }
+    .vip dl > div { align-content: start; border-bottom: 0; border-top: 1px solid rgba(244, 238, 227, .16); }
+    .vip dl > div.perk-row { grid-column: 1 / -1; }
+    .vip ul.perks { padding-left: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 8px 28px; margin-top: 6px; }
+    .vip ul.perks li { position: relative; padding-left: 18px; }
+    .vip ul.perks li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: #E3C592; }
+    @media (min-width: 1000px) { .vip { grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); } .vip dl { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .vip { grid-template-columns: minmax(0, 1fr); padding: 24px; } }
+    .every { margin-top: 16px; font-size: .9375rem; color: var(--stone); }
+
+    /* Care plans: one quiet list, with the detail one tap away */
+    .plans { display: grid; box-shadow: 0 0 0 1px var(--line); border-radius: var(--r-lg); background: var(--card); overflow: clip; }
+    .plans > details + details { border-top: 1px solid var(--line); }
+    .plans > details > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 18px; padding: 20px 24px; min-height: 64px; }
+    .plans summary::-webkit-details-marker { display: none; }
+    .plans > details > summary:hover { background: rgba(235, 227, 211, .45); }
+    .plans .name { font: 600 1.2rem/1.2 "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); letter-spacing: -.02em; }
+    .plans .what { grid-column: 1; color: var(--stone); font-size: .9375rem; }
+    .plans .cost { grid-column: 2; grid-row: 1 / span 2; font: 600 1.3rem/1 "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); text-align: right; }
+    .plans .cost small { display: block; margin-top: 4px; font: 500 .8125rem/1 "Figtree", sans-serif; color: var(--stone); }
+    .chev { flex: none; width: 10px; height: 10px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform .2s var(--ease); }
+    .plans .chev { grid-column: 3; grid-row: 1 / span 2; }
+    details[open] > summary .chev { transform: rotate(-135deg); }
+    .more { padding: 4px 24px 26px; display: grid; gap: 22px; }
+    .more h4 { font-size: .75rem; font-family: "Figtree", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); font-weight: 600; margin-bottom: 10px; }
+    .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+    .steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; }
+    .steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 .8125rem/1 "Figtree", sans-serif; background: var(--ink); color: var(--cream); transform: translateY(2px); }
+    .inc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .inc li { display: grid; gap: 2px 18px; padding: 12px 0; border-bottom: 1px solid var(--line); grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); }
+    .inc b { color: var(--ink); font-weight: 600; }
+    .inc span { color: var(--stone); }
+    .ex { background: var(--sand); border-radius: var(--r-md); padding: 16px 18px; display: grid; gap: 8px; }
+    .ex table { border-collapse: collapse; width: 100%; font-size: .9375rem; }
+    .ex td { padding: 8px 0; border-top: 1px solid rgba(26, 24, 22, .12); vertical-align: top; }
+    .ex tr:first-child td { border-top: 0; }
+    .ex td:last-child { text-align: right; font-weight: 600; color: var(--ink); white-space: nowrap; padding-left: 16px; }
+    .quarters { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .quarters div { background: var(--card); border-radius: 12px; padding: 12px; text-align: center; font-size: .875rem; line-height: 1.3; }
+    .quarters b { display: block; font: 600 1rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--ink); }
+
+    /* VIP Visibility examples */
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tabs button { font: 600 .9375rem/1 "Figtree", sans-serif; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--ink); color: var(--cream); }
+    .panel { margin-top: 14px; }
+    .samplenote { font-size: .8125rem; color: var(--stone); margin-top: 10px; }
+    .posts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+    .post { background: var(--card); border-radius: 14px; overflow: clip; box-shadow: 0 0 0 1px var(--line); display: grid; align-content: start; }
+    .post .pic { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 14px; text-align: center; font: 600 1.05rem/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; color: var(--ink); }
+    .post .cap { padding: 12px 14px 14px; display: grid; gap: 6px; font-size: .875rem; }
+    .post .kind { font: 600 .6875rem/1 "Figtree", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--brass-deep); }
+    .report { background: var(--card); border-radius: 14px; box-shadow: 0 0 0 1px var(--line); padding: 18px; display: grid; gap: 14px; max-width: 560px; }
+    .report header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+    .stats { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .stat { background: var(--cream); border-radius: 12px; padding: 12px; }
+    .stat b { display: block; font: 600 1.5rem/1 "Bricolage Grotesque", sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stat span { font-size: .8125rem; color: var(--stone); line-height: 1.3; display: block; margin-top: 4px; }
+    .up { color: #2F6B3B; font-weight: 600; }
+    .report ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: .9375rem; }
+    .member { background: var(--card); border-radius: 14px; box-shadow: 0 0 0 1px var(--line); padding: 18px; display: flex; gap: 14px; align-items: center; max-width: 480px; }
+    .member i { flex: none; width: 56px; height: 56px; border-radius: 14px; background: var(--brass); display: grid; place-items: center; font: 600 1.4rem/1 "Fraunces", serif; color: var(--ink); font-style: normal; }
+    .swatches { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+    .sw { position: relative; overflow: hidden; isolation: isolate; border-radius: 14px; padding: 16px; min-height: 170px; display: grid; align-content: end; gap: 10px; box-shadow: 0 0 0 1px var(--line); }
+    .sw b { font: 600 1.15rem/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+    .sw .line { height: 8px; width: 60%; border-radius: 99px; background: currentColor; opacity: .35; }
+    .sw .pill { justify-self: start; font: 600 .75rem/1 "Figtree", sans-serif; padding: 8px 14px; border-radius: 99px; background: currentColor; }
+    .sw .pill { color: inherit; }
+    .everyday { background: #F4EEE3; color: #1A1816; }
+    .everyday .pill { background: #1A1816; color: #F4EEE3; }
+    .xmas { background: #17382B; color: #F4EEE3; }
+    .xmas .pill { background: #C8372D; color: #fff; }
+    .val { background: #FBDCE0; color: #6B1730; }
+    .val .pill { background: #C2305A; color: #fff; }
+    .fall { background: #3B2A1C; color: #F0C987; }
+    .fall .pill { background: #D9822B; color: #2A1A0E; }
+    .fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .fx .d { position: absolute; top: -24px; width: var(--s); height: var(--s); opacity: .85; animation: fall var(--t) linear var(--w) infinite; }
+    .xmas .d { color: #fff; }
+    .val .d { color: #E0436D; animation-name: rise; top: auto; bottom: -24px; }
+    .fall .d { color: #E09A3E; }
+    .fall .d:nth-child(even) { color: #B5532B; }
+    @keyframes fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(230px) rotate(160deg); } }
+    @keyframes rise { from { transform: translateY(0) rotate(-8deg); opacity: .9; } to { transform: translateY(-230px) rotate(8deg); opacity: .15; } }
+    @media (prefers-reduced-motion: reduce) { .fx .d { animation: none; top: 18%; } .val .d { top: auto; bottom: 35%; } .fx .d:nth-child(even) { top: 45%; } }
+
+    /* Add-ons: closed until asked for */
+    .more-box { margin-top: clamp(44px, 8vh, 72px); box-shadow: 0 0 0 1px var(--line); border-radius: var(--r-lg); }
+    .more-box > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; min-height: 64px; font: 600 1.2rem/1.2 "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); letter-spacing: -.02em; }
+    .more-box > summary::-webkit-details-marker { display: none; }
+    .more-box > summary span { margin-left: auto; font: 500 .9375rem/1.3 "Figtree", sans-serif; letter-spacing: 0; color: var(--stone); }
+    .addons { list-style: none; margin: 0; padding: 0 24px 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); column-gap: 32px; }
+    .addons li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .addons b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .fine { padding: 8px 24px 22px; font-size: .9375rem; color: var(--stone); display: grid; gap: 4px; }
+
+    .gate { display: grid; justify-items: start; gap: 14px; margin-top: clamp(48px, 9vh, 80px); padding: clamp(28px, 5vw, 44px); background: var(--ink); color: var(--cream); border-radius: var(--r-lg); }
+    .gate h2 { color: var(--cream); }
+    .gate p { color: rgba(244, 238, 227, .78); max-width: 46ch; }
+    .gate .btn { background: var(--cream); color: var(--ink); }
+    .gate .btn:hover { background: #fff; }
+    .foot { padding: 24px 0 40px; font-size: .8125rem; color: var(--stone); }
+
+    /* The pop-up that explains a term */
+    #pop { position: fixed; z-index: 50; width: min(380px, calc(100vw - 24px)); max-height: min(70vh, 520px); overflow: auto; background: var(--ink); color: var(--cream); border-radius: 16px; padding: 16px 18px 18px; box-shadow: 0 18px 50px rgba(26, 24, 22, .35); font-size: .9375rem; line-height: 1.5; display: grid; gap: 10px; }
+    #pop[hidden] { display: none; }
+    #pop .pt { font: 600 1.05rem/1.2 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; color: #E3C592; }
+    #pop p { color: rgba(244, 238, 227, .9); }
+    .mini { background: var(--cream); color: var(--ink-soft); border-radius: 12px; padding: 12px; display: grid; gap: 8px; font-size: .8125rem; line-height: 1.35; }
+    .mini .bar { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .mini .bar em { font-style: normal; font-weight: 500; color: var(--stone); font-size: .75rem; }
+    .mini label { display: grid; gap: 3px; font-weight: 600; color: var(--ink); font-size: .75rem; }
+    .mini .field { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-weight: 400; color: var(--ink-soft); font-size: .8125rem; }
+    .mini .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini .save { justify-self: start; background: var(--ink); color: var(--cream); border-radius: 99px; padding: 7px 14px; font-weight: 600; font-size: .75rem; }
+    .mini .live { color: #2F6B3B; font-weight: 600; font-size: .75rem; }
+    .audit li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; list-style: none; }
+    .audit ul { margin: 0; padding: 0; display: grid; gap: 7px; }
+    .audit .ok { color: #2F6B3B; font-weight: 700; }
+    .audit .no { color: #A5442B; font-weight: 700; }
+    .audit small { display: block; color: var(--stone); font-size: .75rem; }
+    .mini .sws { display: flex; gap: 5px; }
+    .mini .sws i { flex: 1; height: 28px; border-radius: 7px; }
+    .eg { display: inline-block; margin-left: 6px; font-size: .875rem; color: #E3C592; white-space: nowrap; }
+    .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+    .score b { font: 600 1.6rem/1 "Bricolage Grotesque", sans-serif; color: var(--ink); }
+
+    @media (max-width: 640px) {
+      .plans > details > summary { padding: 18px; grid-template-columns: minmax(0, 1fr) auto; }
+      .plans .chev { display: none; }
+      .more { padding: 4px 18px 22px; }
+      .inc li { grid-template-columns: 1fr; }
+      .site { padding: 22px; }
+      .fit { min-height: 0; }
+      .stats { grid-template-columns: 1fr; }
+      .quarters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    @media print { .top .btn, .gate, #pop { display: none; } details > * { display: block !important; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="flake" viewBox="-12 -12 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5"/><path d="M-2.6-7.6L0-5.2L2.6-7.6M-2.6 7.6L0 5.2L2.6 7.6"/></g></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C9 3 4 9 4 15c0 2 .8 3.700 2 5 1.300-6 5-9 10-11-4 3-6.500 6.500-7.500 11.500C15 20 20 14 20 3z"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="home" href="/" aria-label="Simply home">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" fill="#1A1816" /><path d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" fill="#B8935A" /></svg>
+        Simply
+      </a>
+      <a class="btn quiet" href="/book/">Book a call</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Pricing</p>
+      <h1>Pick a starting point.</h1>
+      <p class="lead">Four website packages, then an optional plan to keep it running. These are base prices and can change with the size of your project.</p>
+      <p class="hint">Words with a gray dotted underline explain themselves. Hover, tap or tab to them.</p>
+    </div>
+
+    <section aria-labelledby="websites">
+      <div class="head"><h2 id="websites">Your website</h2></div>
+      <div class="sites">
+        <article class="site">
+          <header>
+            <h3>Starter</h3>
+            <p class="fit">A simple, polished page to get you online.</p>
+            <p class="price">$499</p>
+          </header>
+          <dl>
+            <div><dt>Pages</dt><dd>1 page</dd></div>
+            <div><dt>Be found on Google</dt><dd><button class="term" type="button" data-term="basic-seo">Basic SEO</button></dd></div>
+            <div><dt>Edit it yourself</dt><dd class="none"><span aria-hidden="true">—</span><span class="sr">Not included</span></dd></div>
+            <div><dt>Special features</dt><dd class="none"><span aria-hidden="true">—</span><span class="sr">Not included</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="site">
+          <header>
+            <h3>Business Starter</h3>
+            <p class="fit">For a business that needs a few pages and wants to keep its own hours and text current.</p>
+            <p class="price">$1,099</p>
+          </header>
+          <dl>
+            <div><dt>Pages</dt><dd>Up to 3 main pages</dd></div>
+            <div><dt>Be found on Google</dt><dd><button class="term" type="button" data-term="full-seo">Full SEO</button>, uploaded to <button class="term" type="button" data-term="search-console">Google Search Console</button></dd></div>
+            <div><dt>Edit it yourself</dt><dd>A very simple <button class="term" type="button" data-term="admin-simple">admin portal</button> for your hours and text</dd></div>
+            <div><dt>Special features</dt><dd>1 <button class="term" type="button" data-term="special">special feature</button></dd></div>
+          </dl>
+        </article>
+
+        <article class="site">
+          <header>
+            <h3>Full Business</h3>
+            <p class="fit">The complete site, built to be found and easy to run.</p>
+            <p class="price">$1,499</p>
+          </header>
+          <dl>
+            <div><dt>Pages</dt><dd>Up to 5 main pages</dd></div>
+            <div><dt>Be found on Google</dt><dd><button class="term" type="button" data-term="full-seo">Full SEO</button> plus a <button class="term" type="button" data-term="gbp-audit">Google Business Profile audit</button></dd></div>
+            <div><dt>Edit it yourself</dt><dd>A full <button class="term" type="button" data-term="admin-full">admin portal</button>, with seasonal themes</dd></div>
+            <div><dt>Special features</dt><dd>2 <button class="term" type="button" data-term="special">special features</button></dd></div>
+          </dl>
+        </article>
+
+      </div>
+
+        <article class="site vip">
+          <header>
+            <span class="tag">Custom</span>
+            <h3>Business VIP</h3>
+            <p class="fit">Built around the job, with everything unlocked and extra attention after launch.</p>
+            <p class="price">$1,999+<small>Depending on the job</small></p>
+          </header>
+          <dl>
+            <div><dt>Pages</dt><dd>As many as the project needs</dd></div>
+            <div><dt>Be found on Google</dt><dd><button class="term" type="button" data-term="full-seo">Full SEO</button>, a <button class="term" type="button" data-term="gbp-audit">Google Business Profile audit</button> and a yearly SEO check-up</dd></div>
+            <div><dt>Edit it yourself</dt><dd>A full <button class="term" type="button" data-term="admin-full">admin portal</button>, shaped to how your business works</dd></div>
+            <div><dt>Special features</dt><dd>Unlimited <button class="term" type="button" data-term="special">special features</button></dd></div>
+            <div class="perk-row"><dt>VIP perks</dt><dd>
+              <ul class="perks">
+                <li><span><button class="term" type="button" data-term="guidelines">Your own brand guidelines site</button> <a class="eg" href="/guidelines/" target="_blank" rel="noopener">See an example ↗</a></span></li>
+                <li>Priority scheduling: your project goes to the front of the line</li>
+                <li>A quarterly check-in call about how the site is doing</li>
+                <li>A strategy session before design starts</li>
+                <li>A free yearly refresh of your homepage</li>
+                <li>3 months of VIP Visibility included</li>
+              </ul>
+            </dd></div>
+          </dl>
+        </article>
+      
+      <p class="every">Every website also includes a <button class="term" type="button" data-term="404">404 page</button>, <button class="term" type="button" data-term="alt">image alt text</button> and a privacy policy.</p>
+    </section>
+
+    <section aria-labelledby="care">
+      <div class="head">
+        <h2 id="care">Keep it running</h2>
+        <p class="hint">Optional. Tap a plan to see what's inside and how it works.</p>
+      </div>
+      <div class="plans">
+
+        <details>
+          <summary>
+            <span class="name">Pay-Per-Update</span>
+            <span class="what">Only pay when you need a change.</span>
+            <span class="cost">$25<small>per update</small></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="more">
+            <div>
+              <h4>How it works</h4>
+              <ol class="steps">
+                <li>Send me what you want changed.</li>
+                <li>I make it and you review it live.</li>
+                <li>You pay $25 for each <button class="term" type="button" data-term="update">update</button>.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>What counts as an update</h4>
+              <div class="ex">
+                <table>
+                  <tr><td>Swap the photo at the top of your homepage</td><td>1 update</td></tr>
+                  <tr><td>Swap that photo and change the headline above it</td><td>2 updates</td></tr>
+                  <tr><td>Change a photo, a headline and a button</td><td>3 updates</td></tr>
+                </table>
+                <p class="hint">Each element you change counts as its own <button class="term" type="button" data-term="update">update</button>.</p>
+              </div>
+            </div>
+            <div>
+              <h4>Good to know</h4>
+              <p>Up to <b>3 updates a month</b>. Best if your site rarely changes and you'd rather not pay a monthly fee.</p>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="name">Basic Care</span>
+            <span class="what">Your site stays fresh and healthy.</span>
+            <span class="cost">$29<small>per month</small></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="more">
+            <div>
+              <h4>How it works</h4>
+              <ol class="steps">
+                <li>Send me a change any time.</li>
+                <li>I make it, usually as a text or image swap.</li>
+                <li>I check the whole site still looks consistent.</li>
+              </ol>
+            </div>
+            <div>
+              <h4>What's included</h4>
+              <ul class="inc">
+                <li><b>Regular text updates</b><span>New hours, a new price, a new phone number, a rewritten paragraph.</span></li>
+                <li><b>Publishing your blog posts</b><span>You write the post. I format it, add the pictures and put it live.</span></li>
+                <li><b>Image changes</b><span>Replace a photo with a newer one, or add a photo to a page.</span></li>
+                <li><b><button class="term" type="button" data-term="consistency">Consistency checks</button></b><span>I check that fonts, colors and spacing still match after every change.</span></li>
+                <li><b><button class="term" type="button" data-term="analytics">Analytics</button></b><span>A simple look at how many people visit and what they open.</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="name">Quarterly Care</span>
+            <span class="what">Basic Care, with updates once a quarter.</span>
+            <span class="cost">$49<small>per quarter</small></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="more">
+            <div>
+              <h4>How it works</h4>
+              <p>It's everything in Basic Care, but your changes are gathered and done together once every three months. A good fit when your site changes a few times a year, not every week.</p>
+            </div>
+            <div>
+              <h4>Your year</h4>
+              <div class="quarters">
+                <div><b>Q1</b>One batch of updates</div>
+                <div><b>Q2</b>One batch of updates</div>
+                <div><b>Q3</b>One batch of updates</div>
+                <div><b>Q4</b>One batch of updates</div>
+              </div>
+            </div>
+            <div>
+              <h4>What's included</h4>
+              <ul class="inc">
+                <li><b>Text and image updates</b><span>The same as Basic Care.</span></li>
+                <li><b>Blog posts</b><span>Published for you, in the same batch.</span></li>
+                <li><b><button class="term" type="button" data-term="consistency">Consistency checks</button> and <button class="term" type="button" data-term="analytics">analytics</button></b><span>Each quarter, with the update.</span></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>
+            <span class="name">VIP Visibility</span>
+            <span class="what">Everything in Basic Care, plus help getting seen.</span>
+            <span class="cost">$149<small>per month</small></span>
+            <span class="chev" aria-hidden="true"></span>
+          </summary>
+          <div class="more">
+            <div>
+              <h4>What's included</h4>
+              <ul class="inc">
+                <li><b>Everything in Basic Care</b><span>Text, image and blog updates, plus checks and analytics.</span></li>
+                <li><b>A monthly report on your SEO</b><span>How you're showing up on Google and what to do next.</span></li>
+                <li><b>10 social media posts a month</b><span>A batch, ready at the start of every month.</span></li>
+                <li><b>Theme changes</b><span>Your site dresses up for holidays and more.</span></li>
+                <li><b>Featured on Simply</b><span>A spot on the Simply website as a VIP Simply Member.</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4>See an example</h4>
+              <div class="tabs" role="tablist" aria-label="VIP Visibility examples">
+                <button type="button" role="tab" id="t-posts" aria-selected="true" aria-controls="p-posts">Social posts</button>
+                <button type="button" role="tab" id="t-report" aria-selected="false" aria-controls="p-report" tabindex="-1">SEO report</button>
+                <button type="button" role="tab" id="t-theme" aria-selected="false" aria-controls="p-theme" tabindex="-1">Holiday themes</button>
+                <button type="button" role="tab" id="t-member" aria-selected="false" aria-controls="p-member" tabindex="-1">Featured spot</button>
+              </div>
+
+              <div class="panel" id="p-posts" role="tabpanel" aria-labelledby="t-posts">
+                <div class="posts">
+                  <div class="post"><div class="pic" style="background:#F2DCC4">Fresh out of the oven.</div><div class="cap"><span class="kind">Photo post</span>Saturday's cinnamon rolls are here until they're gone. Come early.</div></div>
+                  <div class="post"><div class="pic" style="background:#DDE6D6">3 ways to enjoy sourdough</div><div class="cap"><span class="kind">Tips post</span>Toast it, dip it, or build the ultimate sandwich. Which one are you?</div></div>
+                  <div class="post"><div class="pic" style="background:#E5DDEB">Meet the baker.</div><div class="cap"><span class="kind">Behind the scenes</span>5 a.m. starts and a lot of flour. Here's how a loaf is made.</div></div>
+                  <div class="post"><div class="pic" style="background:#F3E6A8">Holiday orders open.</div><div class="cap"><span class="kind">Announcement</span>Pre-order pies and boxes now. Pickup times fill up fast.</div></div>
+                </div>
+                <p class="samplenote">A made-up bakery, to show the idea. You get 10 like these every month, with captions, ready to post.</p>
+              </div>
+
+              <div class="panel" id="p-report" role="tabpanel" aria-labelledby="t-report" hidden>
+                <div class="report">
+                  <header><h3 style="font-size:1.15rem">March SEO report</h3><span class="hint">Maple &amp; Main Bakery</span></header>
+                  <div class="stats">
+                    <div class="stat"><b>412</b><span>visits from Google <span class="up">+18%</span></span></div>
+                    <div class="stat"><b>#4</b><span>for "bakery near me" <span class="up">up from #7</span></span></div>
+                    <div class="stat"><b>2</b><span>pages need attention</span></div>
+                  </div>
+                  <div>
+                    <h4 style="font-size:.75rem;font-family:Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-bottom:6px">Next month</h4>
+                    <ul>
+                      <li>Add a photo and description to the catering page</li>
+                      <li>Shorten two page titles that get cut off on Google</li>
+                      <li>Ask recent customers for reviews</li>
+                    </ul>
+                  </div>
+                </div>
+                <p class="samplenote">Sample numbers. Your report uses your real ones.</p>
+              </div>
+
+              <div class="panel" id="p-theme" role="tabpanel" aria-labelledby="t-theme" hidden>
+                <div class="swatches">
+                  <div class="sw everyday"><div class="fx" aria-hidden="true"></div><b>Everyday</b><span class="line"></span><span class="pill">Book now</span></div>
+                  <div class="sw xmas"><div class="fx" aria-hidden="true"><svg class="d" style="left:8%;--s:14px;--t:7s;--w:0s" aria-hidden="true"><use href="#flake"/></svg><svg class="d" style="left:24%;--s:10px;--t:9s;--w:2s" aria-hidden="true"><use href="#flake"/></svg><svg class="d" style="left:41%;--s:16px;--t:8s;--w:4s" aria-hidden="true"><use href="#flake"/></svg><svg class="d" style="left:58%;--s:9px;--t:10s;--w:1s" aria-hidden="true"><use href="#flake"/></svg><svg class="d" style="left:72%;--s:13px;--t:7.5s;--w:3s" aria-hidden="true"><use href="#flake"/></svg><svg class="d" style="left:88%;--s:11px;--t:9s;--w:5s" aria-hidden="true"><use href="#flake"/></svg></div><b>Christmas</b><span class="line"></span><span class="pill">Gift cards</span></div>
+                  <div class="sw val"><div class="fx" aria-hidden="true"><svg class="d" style="left:10%;--s:16px;--t:8s;--w:1s" aria-hidden="true"><use href="#heart"/></svg><svg class="d" style="left:27%;--s:11px;--t:10s;--w:3s" aria-hidden="true"><use href="#heart"/></svg><svg class="d" style="left:45%;--s:18px;--t:9s;--w:0s" aria-hidden="true"><use href="#heart"/></svg><svg class="d" style="left:62%;--s:12px;--t:8.5s;--w:4s" aria-hidden="true"><use href="#heart"/></svg><svg class="d" style="left:78%;--s:15px;--t:9.5s;--w:2s" aria-hidden="true"><use href="#heart"/></svg><svg class="d" style="left:92%;--s:10px;--t:7s;--w:5s" aria-hidden="true"><use href="#heart"/></svg></div><b>Valentine’s Day</b><span class="line"></span><span class="pill">Order flowers</span></div>
+                  <div class="sw fall"><div class="fx" aria-hidden="true"><svg class="d" style="left:9%;--s:15px;--t:9s;--w:2s" aria-hidden="true"><use href="#leaf"/></svg><svg class="d" style="left:30%;--s:11px;--t:8s;--w:0s" aria-hidden="true"><use href="#leaf"/></svg><svg class="d" style="left:48%;--s:17px;--t:10s;--w:4s" aria-hidden="true"><use href="#leaf"/></svg><svg class="d" style="left:66%;--s:12px;--t:8s;--w:1s" aria-hidden="true"><use href="#leaf"/></svg><svg class="d" style="left:84%;--s:14px;--t:9s;--w:3s" aria-hidden="true"><use href="#leaf"/></svg></div><b>Fall</b><span class="line"></span><span class="pill">Seasonal menu</span></div>
+                  </div>
+                <p class="samplenote">Snowflakes for Christmas, hearts for Valentine’s Day, falling leaves in fall. Your site changes for the holiday, then switches back.</p>
+              </div>
+
+              <div class="panel" id="p-member" role="tabpanel" aria-labelledby="t-member" hidden>
+                <div class="member"><i>M</i><div><b style="color:var(--ink)">Maple &amp; Main Bakery</b><p class="hint">VIP Simply Member · Chanhassen, MN</p><a href="#" onclick="return false">Visit their website ↗</a></div></div>
+                <p class="samplenote">How your business would appear on the Simply website.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <details class="more-box">
+      <summary>Need something extra? <span>Add-ons and extras</span><i class="chev" aria-hidden="true"></i></summary>
+      <ul class="addons">
+        <li>Extra page <b>$100</b></li>
+        <li>Extra round of changes <b>$75</b></li>
+        <li>Logo <b>$300</b></li>
+        <li><span><button class="term" type="button" data-term="guidelines">Brand guidelines site</button></span> <b>$350</b></li>
+        <li>Social profiles <b>$349</b></li>
+        <li>Blog <b>$250</b></li>
+        <li>Online booking <b>$100</b></li>
+        <li>Payment buttons <b>$200</b></li>
+        <li>Online store <b>$700</b></li>
+        <li>Secure sign-in <b>$600</b></li>
+        <li>Saved data <b>$400</b></li>
+      </ul>
+      <div class="fine">
+        <p>Need it fast? Rush work is 25% more.</p>
+        <p>Domain management is the cost of the domain plus $30 a year.</p>
+      </div>
+    </details>
+
+    <section class="gate" aria-labelledby="start">
+      <h2 id="start">Not sure which one fits?</h2>
+      <p>Tell me about your business on a short call and I'll point you to the right one.</p>
+      <a class="btn" href="/book/">Book a call</a>
+    </section>
+  </main>
+
+  <footer class="wrap foot">© 2026 Simply by Daniel · <a href="/">Back to Simply</a></footer>
+
+  <div id="pop" role="tooltip" hidden></div>
+
+  <script>
+  (() => {
+    const T = {
+      'basic-seo': ['Basic SEO', `<p>The groundwork that lets Google understand your page: a clear title and description, proper headings, and a page that loads fast and works on phones.</p><p>Enough for people to find you when they search your name.</p>`],
+      'full-seo': ['Full SEO', `<p>Everything in Basic SEO, plus the words your customers actually search for, a title and description written for each page, a sitemap, and your site sent to Google so it knows you exist.</p><p>Built to help you show up for searches beyond your own name.</p>`],
+      'search-console': ['Google Search Console', `<p>A free Google tool that shows how your site appears in search. Uploading your site to it tells Google the pages exist, so they get found sooner.</p>`],
+      'admin-simple': ['Admin portal: simple', `<p>A private page where you can change the words and hours on your site yourself, without calling anyone. This is what it looks like.</p>
+        <div class="mini"><div class="bar">Your site <em>Admin</em></div>
+        <label>Opening hours<span class="row2"><span class="field">Mon to Fri</span><span class="field">9 am to 5 pm</span></span></label>
+        <label>Homepage headline<span class="field">Fresh bread, baked daily.</span></label>
+        <span class="save">Save changes</span><span class="live">Live on your site right away</span></div>`],
+      'admin-full': ['Admin portal: full', `<p>Everything in the simple portal, plus control over more of your site and a switch for seasonal themes. This is what it looks like.</p>
+        <div class="mini"><div class="bar">Your site <em>Admin</em></div>
+        <label>Opening hours<span class="row2"><span class="field">Mon to Fri</span><span class="field">9 am to 5 pm</span></span></label>
+        <label>Homepage headline<span class="field">Fresh bread, baked daily.</span></label>
+        <label>Seasonal theme<span class="row2"><span class="field">Everyday</span><span class="field">Winter holidays</span></span></label>
+        <span class="save">Save changes</span><span class="live">Live on your site right away</span></div>`],
+      'special': ['Special features', `<p>Something built just for your site that goes beyond regular pages, like a custom interactive tool or an eye-catching animation that does a job for your business.</p>`],
+      'gbp-audit': ['Google Business Profile audit', `<p>A review of the listing people see on Google Maps and in search, with a list of what to fix. This is what the report looks like.</p>
+        <div class="mini audit"><div class="bar">Profile audit <em>Sample</em></div>
+        <div class="score"><b>72</b><span>now</span><span aria-hidden="true">→</span><b>94</b><span>once fixed</span></div>
+        <ul>
+          <li><span class="ok">✓</span><span>Business name and phone match your website</span></li>
+          <li><span class="no">✗</span><span>Sunday hours are missing<small>Fix: add them</small></span></li>
+          <li><span class="no">✗</span><span>Only 1 of 3 categories chosen<small>Fix: add 2 more</small></span></li>
+          <li><span class="no">✗</span><span>4 photos<small>Aim for 10 or more</small></span></li>
+          <li><span class="ok">✓</span><span>Website link is correct</span></li>
+        </ul></div>`],
+      'guidelines': ['Brand guidelines site', `<p>A private website that is the rulebook for your brand: your logo and how to use it, your colors with exact codes, your fonts and your style. Anyone who works on your brand, like a printer, a sign maker or a new designer, can follow it.</p>
+        <div class="mini"><div class="bar">Your brand guidelines <em>Version 1.0</em></div>
+        <span class="sws"><i style="background:#1A1816"></i><i style="background:#3D5A80"></i><i style="background:#98C1A4"></i><i style="background:#B8935A"></i><i style="background:#F4EEE3;box-shadow:inset 0 0 0 1px rgba(26,24,22,.2)"></i></span>
+        <ul class="audit"><li><span class="ok">✓</span><span>Logo versions and clear space</span></li><li><span class="ok">✓</span><span>Colors with HEX, RGB and CMYK codes</span></li><li><span class="ok">✓</span><span>Fonts and sizes</span></li><li><span class="ok">✓</span><span>Do's and don'ts</span></li><li><span class="ok">✓</span><span>Your files, ready to download</span></li></ul></div>`],
+      'update': ['Update', `<p>Any substantive change to the design or layout of your site.</p><p>Each element you change counts as its own update. Changing a photo and a headline is 2 updates.</p>`],
+      'consistency': ['Consistency checks', `<p>After changes, I look over your site to make sure it still looks like one brand: the same fonts, colors and spacing, and nothing broken or out of place.</p>`],
+      'analytics': ['Analytics', `<p>A simple look at how people use your site: how many visit, where they come from and which pages they open.</p>`],
+      '404': ['404 page', `<p>The friendly page people see when they land on a link that doesn't exist, so they can get back to your site instead of hitting a dead end.</p>`],
+      'alt': ['Image alt text', `<p>A short written description of each picture. It helps people using screen readers and helps Google understand your images.</p>`],
+    };
+
+    const pop = document.getElementById('pop');
+    let current = null, timer = 0, touch = false;
+
+    function place(el) {
+      const r = el.getBoundingClientRect();
+      const w = pop.offsetWidth, h = pop.offsetHeight, m = 12;
+      let left = Math.min(Math.max(m, r.left + r.width / 2 - w / 2), innerWidth - w - m);
+      let top = r.bottom + 10;
+      if (top + h > innerHeight - m && r.top - h - 10 > m) top = r.top - h - 10;
+      pop.style.left = left + 'px';
+      pop.style.top = Math.max(m, top) + 'px';
+    }
+    function open(el) {
+      clearTimeout(timer);
+      if (current === el) return;
+      close(true);
+      const [title, html] = T[el.dataset.term];
+      pop.innerHTML = `<b class="pt">${title}</b>${html}`;
+      pop.id = 'pop';
+      pop.hidden = false;
+      el.setAttribute('aria-expanded', 'true');
+      el.setAttribute('aria-describedby', 'pop');
+      current = el;
+      place(el);
+    }
+    function close(now) {
+      clearTimeout(timer);
+      const go = () => {
+        if (current) { current.setAttribute('aria-expanded', 'false'); current.removeAttribute('aria-describedby'); }
+        current = null; pop.hidden = true;
+      };
+      now ? go() : (timer = setTimeout(go, 160));
+    }
+
+    document.querySelectorAll('.term').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+    document.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+    document.addEventListener('mouseover', (e) => { const t = e.target.closest('.term'); if (t && !touch) open(t); });
+    document.addEventListener('mouseout', (e) => { if (e.target.closest('.term') && !touch) close(); });
+    pop.addEventListener('mouseenter', () => clearTimeout(timer));
+    pop.addEventListener('mouseleave', () => { if (!touch) close(); });
+    document.addEventListener('focusin', (e) => { const t = e.target.closest('.term'); if (t) open(t); });
+    document.addEventListener('focusout', (e) => { if (e.target.closest('.term')) close(); });
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('.term');
+      if (t) { current === t && touch ? close(true) : open(t); return; }
+      if (!e.target.closest('#pop')) close(true);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
+    addEventListener('scroll', () => close(true), { passive: true });
+    addEventListener('resize', () => close(true));
+
+    // The VIP Visibility examples
+    const tabs = [...document.querySelectorAll('[role=tab]')];
+    const pick = (tab) => tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!n) return;
+        e.preventDefault();
+        const next = tabs[(i + n + tabs.length) % tabs.length];
+        next.focus(); pick(next);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

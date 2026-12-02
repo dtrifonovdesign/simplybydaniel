@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Simply Brand Guidelines | Simply by Daniel</title>
+  <meta name="description" content="The brand guidelines for Simply, shown as an example of the guidelines site that comes with a Simply brand." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F4EEE3" />
+  <link rel="icon" href="https://simplybydaniel.com/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,0&display=swap" />
+  <style>
+    :root {
+      --cream: #F4EEE3; --sand: #EBE3D3; --ink: #1A1816; --ink-soft: #3D3832; --stone: #5C554B; --brass: #B8935A;
+      --card: #FBF8F2; --line: rgba(26, 24, 22, .14);
+      --r-sm: 12px; --r-md: 16px; --r-lg: 24px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: var(--cream); scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink-soft); font: 400 1.0625rem/1.6 "Figtree", system-ui, sans-serif; }
+    h1, h2, h3, h4 { font-family: "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); margin: 0; line-height: 1.08; letter-spacing: -.025em; font-weight: 600; }
+    h1 { font-size: clamp(2.6rem, 1.2rem + 6vw, 4.6rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.7rem); letter-spacing: -.03em; }
+    h3 { font-size: 1.35rem; letter-spacing: -.02em; }
+    h4 { font-size: 1.05rem; letter-spacing: -.01em; }
+    p { margin: 0; }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    code { font: 500 .875em/1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 8px; }
+    .wrap { width: min(1040px, 100% - 32px); margin-inline: auto; }
+    .eyebrow { font: 600 .75rem/1 "Figtree", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+    .muted { color: var(--stone); font-size: .9375rem; }
+
+    /* The lockup is built in HTML and CSS so the font stays crisp */
+    .lock { display: inline-flex; align-items: center; gap: .2em; font: 600 var(--s)/1 "Fraunces", Georgia, serif; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: .03em; color: var(--ink); white-space: nowrap; }
+    .lock svg { width: 1em; height: 1em; flex: none; }
+    .lock .mt { fill: var(--ink); } .lock .mb { fill: var(--brass); }
+    .on-ink { background: var(--ink); color: var(--cream); }
+    .on-ink .lock { color: var(--cream); } .on-ink .lock .mt { fill: var(--cream); }
+    .mono-ink .mt, .mono-ink .mb { fill: var(--ink); }
+    .mono-cream .mt, .mono-cream .mb { fill: var(--cream); }
+    .mono-cream.lock { color: var(--cream); }
+
+    .bar { position: sticky; top: 0; z-index: 10; background: rgba(244, 238, 227, .92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .bar .wrap { display: flex; align-items: center; gap: 18px; padding: 10px 0; }
+    .bar .lock { --s: 24px; text-decoration: none; }
+    .bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+    .bar nav a { flex: none; padding: 9px 13px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .9375rem; min-height: 40px; display: inline-flex; align-items: center; }
+    .bar nav a[aria-current="true"] { background: var(--ink); color: var(--cream); }
+
+    header.hero { padding: clamp(48px, 10vh, 96px) 0 24px; display: grid; gap: 20px; }
+    header.hero .lock { --s: clamp(40px, 8vw, 64px); }
+    header.hero p.lead { font-size: 1.25rem; max-width: 56ch; }
+    .badge { justify-self: start; font: 600 .75rem/1 "Figtree", sans-serif; letter-spacing: .1em; text-transform: uppercase; background: var(--sand); color: var(--ink); border-radius: 999px; padding: 8px 14px; }
+
+    section[id] { scroll-margin-top: 64px; padding-top: clamp(56px, 10vh, 96px); display: grid; gap: 22px; }
+    section > p.intro { max-width: 62ch; }
+    .grid2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+    .card { background: var(--card); box-shadow: 0 0 0 1px var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 10px; align-content: start; }
+    .card h3 { font-size: 1.2rem; }
+    ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+    ul.plain li::marker { color: var(--brass); }
+    .stage { border-radius: var(--r-md); min-height: 130px; display: grid; place-items: center; padding: 24px; }
+    .stage.cream { background: var(--cream); box-shadow: inset 0 0 0 1px var(--line); }
+    .stage.sand { background: var(--sand); }
+
+    .tbl { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--r-md); overflow: hidden; box-shadow: 0 0 0 1px var(--line); font-size: .9375rem; }
+    .tbl th, .tbl td { text-align: left; padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: middle; }
+    .tbl thead th { border-top: 0; font: 600 .75rem/1 "Figtree", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--stone); background: var(--sand); }
+    .scroll { overflow-x: auto; }
+    .aa { display: inline-grid; place-items: center; width: 44px; height: 32px; border-radius: 8px; font: 600 .95rem/1 "Bricolage Grotesque", sans-serif; box-shadow: inset 0 0 0 1px var(--line); }
+
+    /* Logo */
+    .versions { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+    .ver { display: grid; gap: 10px; }
+    .ver .stage { min-height: 120px; }
+    .ver .lock { --s: 30px; }
+    .clear { display: grid; place-items: center; }
+    .clear .zone { position: relative; padding: 30px; border: 1.5px dashed var(--brass); border-radius: 8px; background: var(--card); }
+    .clear .zone .lock { --s: 48px; }
+    .clear .zone::before { content: "½"; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font: 600 .75rem/1 "Figtree", sans-serif; color: var(--brass); }
+    .sizes { display: flex; flex-wrap: wrap; align-items: end; gap: 28px; }
+    .sizes figure { margin: 0; display: grid; gap: 8px; justify-items: start; }
+    .sizes figcaption { font-size: .8125rem; color: var(--stone); }
+    .donts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); }
+    .dont { display: grid; gap: 8px; font-size: .875rem; }
+    .dont .stage { min-height: 100px; padding: 12px; position: relative; overflow: hidden; }
+    .dont .stage::after { content: "✕"; position: absolute; top: 6px; right: 10px; color: #A5442B; font-weight: 700; }
+    .dont svg { width: 52px; height: 52px; }
+    .dont .mt { fill: var(--ink); } .dont .mb { fill: var(--brass); }
+
+    /* Color */
+    .swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+    .sw { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+    .sw .chip { border-radius: var(--r-md); padding: 14px; display: grid; align-content: space-between; min-height: 120px; }
+    .sw .chip b { font: 600 1.1rem/1 "Bricolage Grotesque", sans-serif; }
+    .sw .meta { display: grid; align-content: start; gap: 6px; }
+    .sw .meta p:first-child { color: var(--ink); font-weight: 500; }
+    .sw .codes { font: 500 .8125rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--stone); }
+    .ratio { display: flex; height: 44px; border-radius: 999px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+    .ratio span { display: grid; place-items: center; font: 600 .75rem/1 "Figtree", sans-serif; }
+
+    /* Type */
+    .spec { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .spec:first-of-type { border-top: 0; }
+    .spec .tag { font-size: .8125rem; color: var(--stone); }
+
+    /* Style */
+    .radii { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
+    .radii div { background: var(--sand); padding: 18px; display: grid; gap: 4px; font-size: .875rem; min-height: 110px; align-content: end; }
+    .radii b { font: 600 1.05rem/1 "Bricolage Grotesque", sans-serif; color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px; border-radius: 999px; font: 500 .875rem/1 "Figtree", sans-serif; text-decoration: none; border: 1px solid transparent; cursor: default; }
+    .btn.primary { background: var(--ink); color: var(--cream); }
+    .btn.secondary { border-color: var(--ink); color: var(--ink); }
+    .btn.accent { background: var(--brass); color: var(--ink); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .motion { display: grid; gap: 14px; }
+    .halves { background: var(--ink); border-radius: var(--r-md); min-height: 170px; display: grid; place-items: center; position: relative; }
+    .halves svg { width: 84px; height: 84px; overflow: visible; }
+    .halves .mt { fill: var(--cream); } .halves .mb { fill: var(--brass); }
+    .halves.go .mt { animation: from-right 1000ms var(--ease) both; }
+    .halves.go .mb { animation: from-left 1000ms var(--ease) 100ms both; }
+    @keyframes from-right { from { transform: translateX(70px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes from-left { from { transform: translateX(-70px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .replay { position: absolute; right: 12px; bottom: 12px; background: transparent; color: var(--cream); border: 1px solid rgba(244, 238, 227, .5); border-radius: 999px; font: 500 .8125rem/1 "Figtree", sans-serif; padding: 0 16px; min-height: 40px; cursor: pointer; }
+    .replay:hover { background: var(--cream); color: var(--ink); }
+    .voice .yes, .voice .no { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .voice li { padding-left: 26px; position: relative; }
+    .voice .yes li::before { content: "✓"; position: absolute; left: 0; color: #2F6B3B; font-weight: 700; }
+    .voice .no li::before { content: "✕"; position: absolute; left: 0; color: #A5442B; font-weight: 700; }
+
+    /* Files */
+    .files { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+    .file { display: grid; gap: 10px; }
+    .file .stage { min-height: 110px; }
+    .file svg { width: 56px; height: 56px; }
+    .dl { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: .9375rem; }
+    footer { padding: 72px 0 56px; font-size: .875rem; color: var(--stone); }
+    @media (max-width: 640px) { .sw { grid-template-columns: 100px minmax(0, 1fr); } .bar .lock { display: none; } .bar nav { margin-left: 0; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .halves.go .mt, .halves.go .mb { animation: none; } }
+    @media print { .bar, .replay { display: none; } section[id] { break-inside: avoid-page; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="wrap">
+      <a class="lock" href="#top" aria-label="Simply brand guidelines, top"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm" aria-hidden="true">Simply</span></a>
+      <nav aria-label="Sections">
+        <a href="#brand">Brand</a><a href="#logo">Logo</a><a href="#color">Color</a><a href="#type">Type</a><a href="#style">Style</a><a href="#access">Access</a><a href="#files">Files</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap" id="top">
+    <header class="hero">
+      <span class="badge">Example guidelines</span>
+      <span class="lock " style="--s:64px" role="img" aria-label="Simply"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm" aria-hidden="true">Simply</span></span>
+      <h1>Brand guidelines</h1>
+      <p class="lead">This is the guidelines site Simply builds for a client brand, made here for Simply itself. Version 1.0, December 2026.</p>
+    </header>
+
+    <section id="brand" aria-labelledby="h-brand">
+      <p class="eyebrow">01 · The brand</p>
+      <h2 id="h-brand">What Simply is</h2>
+      <p class="intro">Simply is a one-person brand design practice by Daniel. It makes logos, brand kits and websites for companies that want to look established from day one. The brand should feel premium, modern, soft-edged and quietly confident.</p>
+      <div class="grid2">
+        <div class="card"><h3>Simple but ownable</h3><p>One clear idea per element. Plenty of space, one message per screen, plain language.</p></div>
+        <div class="card"><h3>Soft, never sharp</h3><p>Every corner is rounded. Cards, buttons, images and icons never have a hard 90° corner.</p></div>
+        <div class="card"><h3>Calm and precise</h3><p>Things slide, fade and settle. Nothing bounces or flashes.</p></div>
+        <div class="card"><h3>Hand first</h3><p>Every mark is drawn by hand first and refined by machine second.</p></div>
+      </div>
+    </section>
+
+    <section id="logo" aria-labelledby="h-logo">
+      <p class="eyebrow">02 · Logo</p>
+      <h2 id="h-logo">The mark and the wordmark</h2>
+      <p class="intro">The mark is an S built from two solid rounded half-discs with a clear gap between them. The top half bulges left, is flat on the right, and is ink. The bottom half bulges right, is flat on the left, and is brass. The direction matters: never mirror or rotate it. Always use the supplied files.</p>
+
+      <div class="grid2">
+        <div class="card"><h3>Lockup</h3>
+          <div class="stage cream"><span class="lock " style="--s:56px" role="img" aria-label="Simply"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm" aria-hidden="true">Simply</span></span></div>
+          <p class="muted">Mark on the left, wordmark on the right, centered. The mark is the same size as the wordmark. The gap between them is 0.2 of that size. The wordmark is Fraunces SemiBold, spaced 0.03em apart.</p>
+        </div>
+        <div class="card"><h3>Clear space</h3>
+          <div class="stage sand clear"><div class="zone"><span class="lock " style="--s:48px" role="img" aria-label="Simply"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm" aria-hidden="true">Simply</span></span></div></div>
+          <p class="muted">Keep a margin of half the mark's width on every side, in every version.</p>
+        </div>
+      </div>
+
+      <h3>Color versions</h3>
+      <div class="versions">
+        <div class="ver"><div class="stage cream"><span class="lock " style="--s:30px" role="img" aria-label="Simply"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm" aria-hidden="true">Simply</span></span></div><p><b>Full color</b><br /><span class="muted">Cream, sand or white. Use this first.</span></p></div>
+        <div class="ver"><div class="stage on-ink"><span class="lock " style="--s:30px" role="img" aria-label="Simply"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm" aria-hidden="true">Simply</span></span></div><p><b>Reversed</b><br /><span class="muted">Ink and other dark backgrounds.</span></p></div>
+        <div class="ver"><div class="stage cream"><span class="lock mono-ink" style="--s:30px"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm">Simply</span></span></div><p><b>One color, ink</b><br /><span class="muted">Stamps, print and embossing on light.</span></p></div>
+        <div class="ver"><div class="stage on-ink"><span class="lock mono-cream" style="--s:30px"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm">Simply</span></span></div><p><b>One color, cream</b><br /><span class="muted">The same, on dark.</span></p></div>
+      </div>
+
+      <h3>Smallest sizes</h3>
+      <div class="sizes">
+        <figure><span class="lock " style="--s:24px" role="img" aria-label="Simply"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><span class="wm" aria-hidden="true">Simply</span></span><figcaption>Lockup: 24 px type</figcaption></figure>
+        <figure><span class="lock" style="--s:16px"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg></span><figcaption>Mark alone: 16 px</figcaption></figure>
+        <figure><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><rect width="100" height="100" rx="28" fill="#1A1816"/><g transform="translate(14 14) scale(.72)"><path d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" fill="#F4EEE3"/><path d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" fill="#B8935A"/></g></svg><figcaption>Below 16 px, use the app icon</figcaption></figure>
+      </div>
+
+      <h3>Don't</h3>
+      <div class="donts">
+        <div class="dont"><div class="stage cream"><svg style="transform:scaleX(-1)" viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg></div>Don't mirror it</div>
+        <div class="dont"><div class="stage cream"><svg style="transform:rotate(25deg)" viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg></div>Don't rotate it</div>
+        <div class="dont"><div class="stage cream"><svg style="width:84px;height:40px" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg></div>Don't stretch it</div>
+        <div class="dont"><div class="stage cream"><svg style="filter:hue-rotate(150deg) saturate(3)" viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg></div>Don't recolor it</div>
+        <div class="dont"><div class="stage cream"><svg style="filter:drop-shadow(4px 6px 3px rgba(0,0,0,.45))" viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg></div>Don't add shadows</div>
+        <div class="dont"><div class="stage" style="background:repeating-linear-gradient(45deg,#6d8a73 0 10px,#c79a6b 10px 20px,#4b5c7a 20px 30px)"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg></div>Don't use full color on busy backgrounds</div>
+      </div>
+      <p class="muted">Also: don't change the gap or corner radii, and don't set the wordmark in any font except Fraunces.</p>
+    </section>
+
+    <section id="color" aria-labelledby="h-color">
+      <p class="eyebrow">03 · Color</p>
+      <h2 id="h-color">Six colors, one accent</h2>
+      <p class="intro">Warm neutrals do most of the work. Brass is a highlight, not a theme color. The bar shows roughly how much of each to use.</p>
+      <ul class="swatches">
+        <li class="sw">
+          <div class="chip" style="background:#F4EEE3;color:#1A1816;box-shadow: inset 0 0 0 1px rgba(26,24,22,.14);"><b>Cream</b><code>#F4EEE3</code></div>
+          <div class="meta"><p>Page background</p><p class="codes">RGB 244 238 227<br />CMYK 0 2 7 4<br />Token --cream</p></div>
+        </li><li class="sw">
+          <div class="chip" style="background:#EBE3D3;color:#1A1816;"><b>Sand</b><code>#EBE3D3</code></div>
+          <div class="meta"><p>Cards and surfaces</p><p class="codes">RGB 235 227 211<br />CMYK 0 3 10 8<br />Token --sand</p></div>
+        </li><li class="sw">
+          <div class="chip" style="background:#1A1816;color:#F4EEE3;"><b>Ink</b><code>#1A1816</code></div>
+          <div class="meta"><p>Headings, logo, primary buttons, dark sections</p><p class="codes">RGB 26 24 22<br />CMYK 0 8 15 90<br />Token --ink</p></div>
+        </li><li class="sw">
+          <div class="chip" style="background:#3D3832;color:#F4EEE3;"><b>Ink soft</b><code>#3D3832</code></div>
+          <div class="meta"><p>Body text</p><p class="codes">RGB 61 56 50<br />CMYK 0 8 18 76<br />Token --ink-soft</p></div>
+        </li><li class="sw">
+          <div class="chip" style="background:#5C554B;color:#F4EEE3;"><b>Stone</b><code>#5C554B</code></div>
+          <div class="meta"><p>Secondary and muted text</p><p class="codes">RGB 92 85 75<br />CMYK 0 8 18 64<br />Token --stone</p></div>
+        </li><li class="sw">
+          <div class="chip" style="background:#B8935A;color:#1A1816;"><b>Brass</b><code>#B8935A</code></div>
+          <div class="meta"><p>Accent: logo half, thin rules, icons and decorative shapes</p><p class="codes">RGB 184 147 90<br />CMYK 0 20 51 28<br />Token --brass</p></div>
+        </li>
+      </ul>
+      <div class="ratio" role="img" aria-label="Proportions: cream 60 percent, ink and sand 35 percent, brass 5 percent">
+        <span style="flex:60;background:#F4EEE3;color:#1A1816">Cream 60%</span>
+        <span style="flex:20;background:#EBE3D3;color:#1A1816">Sand</span>
+        <span style="flex:15;background:#1A1816;color:#F4EEE3">Ink</span>
+        <span style="flex:5;background:#B8935A;color:#1A1816"></span>
+      </div>
+      <p class="muted">CMYK values are calculated starting points. Ask the printer to proof them before a large order.</p>
+
+      <h3>Readable combinations</h3>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th></th><th>Pair</th><th>Contrast</th><th>Allowed for</th></tr></thead>
+        <tbody>
+          <tr><td><span class="aa" style="background:#F4EEE3;color:#1A1816">Aa</span></td><td>Ink on cream</td><td>15.3 : 1</td><td>All text</td></tr><tr><td><span class="aa" style="background:#EBE3D3;color:#1A1816">Aa</span></td><td>Ink on sand</td><td>13.9 : 1</td><td>All text</td></tr><tr><td><span class="aa" style="background:#F4EEE3;color:#3D3832">Aa</span></td><td>Ink soft on cream</td><td>10.1 : 1</td><td>Body text</td></tr><tr><td><span class="aa" style="background:#F4EEE3;color:#5C554B">Aa</span></td><td>Stone on cream</td><td>6.4 : 1</td><td>Body and small text</td></tr><tr><td><span class="aa" style="background:#EBE3D3;color:#5C554B">Aa</span></td><td>Stone on sand</td><td>5.8 : 1</td><td>Body and small text</td></tr><tr><td><span class="aa" style="background:#1A1816;color:#F4EEE3">Aa</span></td><td>Cream on ink</td><td>15.3 : 1</td><td>All text</td></tr><tr><td><span class="aa" style="background:#1A1816;color:#B8935A">Aa</span></td><td>Brass on ink</td><td>6.2 : 1</td><td>Text and icons on dark</td></tr><tr><td><span class="aa" style="background:#B8935A;color:#1A1816">Aa</span></td><td>Ink on brass</td><td>6.2 : 1</td><td>Text on brass buttons</td></tr><tr><td><span class="aa" style="background:#F4EEE3;color:#B8935A">Aa</span></td><td>Brass on cream</td><td>2.5 : 1</td><td>Decoration only, never text</td></tr><tr><td><span class="aa" style="background:#EBE3D3;color:#B8935A">Aa</span></td><td>Brass on sand</td><td>2.2 : 1</td><td>Decoration only, never text</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="type" aria-labelledby="h-type">
+      <p class="eyebrow">04 · Typography</p>
+      <h2 id="h-type">Three fonts, three jobs</h2>
+      <p class="intro">Fraunces is for the wordmark only. Bricolage Grotesque sets headings. Figtree sets everything people read and tap. All three are free under the SIL Open Font License. Never swap them and never add a fourth.</p>
+      <div class="grid2">
+        <div class="card"><p class="eyebrow">Wordmark</p><p style="font:600 2.6rem/1 'Fraunces',serif;font-variation-settings:'opsz' 144,'SOFT' 100,'WONK' 0;letter-spacing:.03em;color:var(--ink)">Simply</p><p class="muted">Fraunces SemiBold 600. Optical size 144, softness 100, wonk 0, tracking 0.03em. Logo only.</p></div>
+        <div class="card"><p class="eyebrow">Headings</p><p style="font:600 2.6rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:var(--ink)">Made simply</p><p class="muted">Bricolage Grotesque SemiBold 600. Tight tracking, sentence case.</p></div>
+        <div class="card"><p class="eyebrow">Body and UI</p><p style="font:400 1.6rem/1.3 'Figtree',sans-serif;color:var(--ink)">Say what it is and what you get.</p><p class="muted">Figtree. 400 for body, 500 for buttons and links, 600 for emphasis.</p></div>
+      </div>
+      <h3>Scale</h3>
+      <div class="card">
+        <div class="spec"><span class="tag">Display · clamp 44 to 88 px · line height 1.02 · tracking −0.04em</span><span style="font:600 clamp(2.4rem,6vw,4.4rem)/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:var(--ink)">Brands, made simply.</span></div>
+        <div class="spec"><span class="tag">H2 · clamp 28 to 44 px · 1.1 · −0.03em</span><span style="font:600 clamp(1.75rem,4vw,2.75rem)/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:var(--ink)">A logo, a site, one clear idea</span></div>
+        <div class="spec"><span class="tag">H3 · clamp 20 to 28 px · 1.15 · −0.02em</span><span style="font:600 1.5rem/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--ink)">What you get</span></div>
+        <div class="spec"><span class="tag">Lead · 18 px · line height 1.6</span><span style="font-size:1.125rem">Logos, brand kits and websites for companies that want to look established from day one.</span></div>
+        <div class="spec"><span class="tag">Body · 16 px · 1.6 · 60 to 75 characters a line</span><span>Every mark is drawn by hand first, then refined until it is simple enough to remember.</span></div>
+        <div class="spec"><span class="tag">Eyebrow · 12 px · uppercase · weight 500 · tracking 0.14em</span><span class="eyebrow">Brand design</span></div>
+      </div>
+    </section>
+
+    <section id="style" aria-labelledby="h-style">
+      <p class="eyebrow">05 · Style</p>
+      <h2 id="h-style">Shape, buttons, motion and voice</h2>
+
+      <h3>Corners</h3>
+      <div class="radii">
+        <div style="border-radius:999px"><b>Pill</b>Buttons, tags</div>
+        <div style="border-radius:24px"><b>24 px</b>Cards</div>
+        <div style="border-radius:16px"><b>16 px</b>Panels, images, inputs</div>
+        <div style="border-radius:12px"><b>12 px</b>Chips, focus outlines</div>
+      </div>
+      <p class="muted">Borders are 1 px at 12% ink. Prefer a change of fill to a border. Avoid shadows. If one is needed, make it soft and faint.</p>
+
+      <h3>Buttons</h3>
+      <div class="card"><div class="row">
+        <span class="btn primary">Start a project</span><span class="btn secondary">See my work</span><span class="btn accent">Book a call</span>
+      </div>
+      <p class="muted">Primary is an ink pill. Secondary is outlined. Accent is brass with ink text, used once per view at most. Buttons are at least 44 px tall. Keyboard focus is always a 2 px ink outline.</p></div>
+
+      <h3>Motion</h3>
+      <div class="motion">
+        <p class="intro">The two halves of the mark are the motion language. The top half slides in from the right and the bottom half from the left, then they settle with the gap intact. Movement uses transform and opacity only, with one easing curve.</p>
+        <div class="halves" id="halves" aria-label="The two halves of the mark sliding together"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="mt" d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" /><path class="mb" d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" /></svg><button class="replay" type="button" id="replay">Replay</button></div>
+        <div class="scroll"><table class="tbl"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>
+          <tr><td><code>--ease-out</code></td><td>cubic-bezier(0.22, 1, 0.36, 1)</td><td>Everything by default</td></tr>
+          <tr><td><code>--dur-fast</code></td><td>200 ms</td><td>Hover and press</td></tr>
+          <tr><td><code>--dur-base</code></td><td>400 ms</td><td>Menus, small reveals</td></tr>
+          <tr><td><code>--dur-slow</code></td><td>700 ms</td><td>Scroll reveals</td></tr>
+          <tr><td><code>--dur-hero</code></td><td>1000 ms</td><td>Signature moves</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <h3>Voice</h3>
+      <div class="grid2 voice">
+        <div class="card"><h4>Do</h4><ul class="yes"><li>Short sentences and plain words.</li><li>Say what it is and what the person gets.</li><li>Sentence case in headings and buttons.</li><li>Calm and confident.</li></ul></div>
+        <div class="card"><h4>Don't</h4><ul class="no"><li>Exclamation marks or hype.</li><li>Filler like "unlock" or "elevate".</li><li>Jargon when a plain word works.</li><li>Invented numbers or claims.</li></ul></div>
+      </div>
+      <div class="card"><p class="eyebrow">Sample line</p><p style="font:600 1.4rem/1.25 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--ink)">Logos, brand kits and websites for companies that want to look established from day one.</p></div>
+    </section>
+
+    <section id="access" aria-labelledby="h-access">
+      <p class="eyebrow">06 · Accessibility</p>
+      <h2 id="h-access">Easy for everyone to use</h2>
+      <div class="grid2">
+        <div class="card"><h3>Text</h3><p>Body text meets 4.5 : 1 contrast. Brass is never used for text on a light background.</p></div>
+        <div class="card"><h3>Keyboard</h3><p>Focus is always visible. Real buttons, links and labeled inputs are used everywhere.</p></div>
+        <div class="card"><h3>Motion</h3><p>Every animation has a reduced-motion fallback. Nothing loops forever near body text.</p></div>
+        <div class="card"><h3>Logo</h3><p>The logo reads "Simply" to screen readers. Decorative marks are hidden from them.</p></div>
+      </div>
+    </section>
+
+    <section id="files" aria-labelledby="h-files">
+      <p class="eyebrow">07 · Files</p>
+      <h2 id="h-files">Logo files</h2>
+      <p class="intro">SVG files for the web and print vendors. A real client guidelines site would also include PNGs, the app icon and the lockup in every version.</p>
+      <div class="files">
+        <div class="file card"><div class="stage cream"><img src="files/simply-mark.svg" alt="Simply mark, full color" width="56" height="56" /></div><b>Mark, full color</b><a class="dl" href="files/simply-mark.svg" download>Download SVG ↓</a></div>
+        <div class="file card"><div class="stage on-ink"><img src="files/simply-mark-reversed.svg" alt="Simply mark, reversed" width="56" height="56" /></div><b>Mark, reversed</b><a class="dl" href="files/simply-mark-reversed.svg" download>Download SVG ↓</a></div>
+        <div class="file card"><div class="stage cream"><img src="files/simply-mark-mono-ink.svg" alt="Simply mark, one color ink" width="56" height="56" /></div><b>Mark, one color ink</b><a class="dl" href="files/simply-mark-mono-ink.svg" download>Download SVG ↓</a></div>
+        <div class="file card"><div class="stage on-ink"><img src="files/simply-mark-mono-cream.svg" alt="Simply mark, one color cream" width="56" height="56" /></div><b>Mark, one color cream</b><a class="dl" href="files/simply-mark-mono-cream.svg" download>Download SVG ↓</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Simply brand guidelines, version 1.0 · <a href="/pricing/">Back to pricing</a> · <a href="/">simplybydaniel.com</a></footer>
+
+  <script>
+  (() => {
+    // Which section you are in
+    const links = [...document.querySelectorAll('.bar nav a')];
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+
+    // The halves close the gap
+    const h = document.getElementById('halves');
+    const play = () => { h.classList.remove('go'); void h.offsetWidth; h.classList.add('go'); };
+    document.getElementById('replay').addEventListener('click', play);
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { play(); o.disconnect(); } }, { threshold: .6 }).observe(h);
+  })();
+  </script>
+</body>
+</html>
