@@ -307,6 +307,15 @@ body.gl-on .slot .css-plank { visibility: hidden; }
   .cs-pull .w, .cs-sl__dot, .cs-prop__bar i, .cs-sketchbook img { transition: none !important; }
 }
 
+/* step titles (big title with a small brass number above it) and the pill labels: these used to live in the shared stylesheet */
+.step__title { display: grid; gap: 10px; font-size: clamp(2.6rem, 6.4vw, 4.6rem) !important; line-height: 1 !important; }
+.step__num { display: flex; align-items: center; gap: 12px; font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; letter-spacing: .14em; color: var(--brass); }
+.step__num::after { content: ""; width: 44px; height: 1px; background: currentColor; opacity: .7; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.chips span { padding: 9px 16px; border-radius: var(--radius-pill); border: 1px solid var(--line); font-size: var(--fs-small); font-weight: 500; color: var(--text); transition: background-color 350ms var(--ease-out), border-color 350ms var(--ease-out), color 350ms var(--ease-out), transform 350ms var(--ease-out); }
+.chips span.is-lit { background: var(--brass); border-color: var(--brass); color: var(--ink); transform: translateY(-2px); }
+.theme-ink .chips span, [data-theme="ink"] .chips span { border-color: rgba(244,238,227,.22); }
+
 /* the process trail: a column of dots at the right edge (desktop only; shown once the intro is done) */
 .trail { position: fixed; right: clamp(14px, 2vw, 30px); top: 50%; z-index: 40; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity 500ms var(--ease-out); }
 .trail.is-on { opacity: 1; pointer-events: auto; }
