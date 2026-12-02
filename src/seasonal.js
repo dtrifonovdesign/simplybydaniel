@@ -4,7 +4,7 @@
 
 const KEY = 'simply-snow-off';
 
-function inSeason() {
+export function inSeason() {
   const q = new URLSearchParams(location.search).get('snow');
   if (q === '0') return false;
   if (q !== null) return true;

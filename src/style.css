@@ -339,3 +339,15 @@ html.fx-off .arrow-overlay g { filter: none !important; }
 .snow-toggle { position: fixed; z-index: 58; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(244,238,227,.28); background: rgba(26,24,22,.78); color: var(--cream); font: 600 .8125rem/1 var(--font-body); cursor: pointer; backdrop-filter: blur(6px); }
 .snow-toggle:hover { background: var(--ink); }
 .snow-toggle:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* Christmas lights on the arrow (December): src/main.js adds the bulbs */
+.arrow-overlay.is-lights .arrow-line { stroke: #2F4A3A; stroke-width: 1.5; }
+.arrow-overlay.is-lights .arrow-head { stroke: #2F4A3A; }
+.bulb-cap { fill: #2F4A3A; }
+.bulb-lamp { fill: var(--c); stroke: rgba(26,24,22,.35); stroke-width: .6; }
+.bulb-glow { fill: var(--c); opacity: .28; }
+.bulb-lamp, .bulb-glow { animation: twinkle 1.8s ease-in-out var(--d) infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.bulb-glow { animation-name: twinkle-glow; }
+@keyframes twinkle-glow { 0%, 100% { opacity: .32; } 50% { opacity: .08; } }
+@media (prefers-reduced-motion: reduce) { .bulb-lamp, .bulb-glow { animation: none; } }

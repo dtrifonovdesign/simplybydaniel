@@ -10,7 +10,7 @@ import { scroll, updateScroll } from './scroll.js';
 import { initAnalytics } from './analytics.js';
 import { initNotice } from './notice.js';
 import { initPromo } from './promo.js';
-import { initSeasonal } from './seasonal.js';
+import { initSeasonal, inSeason } from './seasonal.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = window.matchMedia('(min-width: 860px)').matches;
@@ -114,6 +114,24 @@ arrowSvg.innerHTML =
   '<path class="arrow-line" pathLength="1" />' +
   '<path class="arrow-head" /></g>';
 document.body.appendChild(arrowSvg);
+// December: the arrow becomes a string of Christmas lights. Same wire, small bulbs hung along it, twinkling.
+const lights = inSeason();
+const BULBS = ['#D64545', '#E8B04A', '#3F9B63', '#4C8FD6'];
+const bulbEls = [];
+if (lights) {
+  arrowSvg.classList.add('is-lights');
+  const g = document.createElementNS(NSA, 'g');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElementNS(NSA, 'g');
+    b.setAttribute('class', 'bulb');
+    b.style.setProperty('--c', BULBS[i % BULBS.length]);
+    b.style.setProperty('--d', ((i * 0.37) % 1.8).toFixed(2) + 's');
+    b.innerHTML = '<circle class="bulb-glow" cy="7.5" r="9"/><rect class="bulb-cap" x="-1.8" y="0" width="3.6" height="3.6" rx="1"/><ellipse class="bulb-lamp" cy="7" rx="3.4" ry="4.4"/>';
+    g.appendChild(b);
+    bulbEls.push(b);
+  }
+  arrowSvg.appendChild(g);
+}
 const arrowLine = arrowSvg.querySelector('.arrow-line');
 const arrowHead = arrowSvg.querySelector('.arrow-head');
 arrowLine.style.strokeDasharray = '1';
@@ -174,6 +192,7 @@ function arrowFrame(dt, sit) {
   // stays put as the line moves, instead of an SVG noise filter that shimmers every frame.
   const N = 48;
   let d = '';
+  const pts = [];
   for (let i = 0; i <= N; i++) {
     const u = i / N;
     let [px, py] = bez(u);
@@ -182,6 +201,7 @@ function arrowFrame(dt, sit) {
     const w = Math.sin(u * Math.PI) * (Math.sin(u * 19 + 1.3) * 1.1 + Math.sin(u * 7.3) * 1.3);
     px += (-(by - ay) / tl) * w; py += ((bx - ax) / tl) * w;
     d += (i ? ' L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+    pts.push(px, py);
   }
   arrowLine.setAttribute('d', d);
   const ang = Math.atan2(ey - c2y, ex - c2x);
@@ -194,6 +214,18 @@ function arrowFrame(dt, sit) {
   const t = aSmooth(0, 1, Math.max(0, arrowProg - 0.2) / 0.8);
   arrowLine.style.strokeDashoffset = String(1 - t);
   arrowHead.style.opacity = String(aSmooth(0.88, 1, t));
+  if (lights) {
+    // One bulb about every 46px of wire, each switching on as the wire is drawn past it.
+    const n = Math.max(5, Math.min(bulbEls.length, Math.round(len / 46)));
+    bulbEls.forEach((b, i) => {
+      if (i >= n) { b.style.display = 'none'; return; }
+      const u = (i + 0.7) / (n + 0.4);
+      const k = Math.min(N, Math.round(u * N)) * 2;
+      b.style.display = '';
+      b.setAttribute('transform', 'translate(' + pts[k].toFixed(1) + ' ' + pts[k + 1].toFixed(1) + ')');
+      b.style.opacity = String(aSmooth(u - 0.04, u + 0.04, t));
+    });
+  }
   arrowSvg.style.opacity = String(Math.min(1, (sit.a - 0.55) / 0.3));
 }
 
