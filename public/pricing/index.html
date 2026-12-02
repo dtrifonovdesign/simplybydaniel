@@ -232,9 +232,21 @@
       .stats { grid-template-columns: 1fr; }
       .quarters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    /* The EN / RU slider */
+    .topright { display: flex; align-items: center; gap: 12px; }
+    .lang { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--sand, #EBE3D3); box-shadow: inset 0 0 0 1px var(--line); }
+    .lang .thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: #1A1816; transition: transform .25s ease; }
+    .lang[data-lang="ru"] .thumb { transform: translateX(100%); }
+    .lang button { position: relative; min-width: 46px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: #1A1816; font: 600 .8125rem/1 "Figtree", system-ui, sans-serif; letter-spacing: .06em; cursor: pointer; transition: color .25s ease; }
+    .lang button[aria-pressed="true"] { color: #F4EEE3; }
+    .lang button:focus-visible { outline: 2px solid #B8935A; outline-offset: 2px; }
+    /* Bricolage and Figtree have no Cyrillic letters, so Russian uses Manrope (the wordmark stays as it is) */
+    html[lang="ru"] body, html[lang="ru"] body *:not(.home):not(.home *) { font-family: "Manrope", system-ui, sans-serif !important; }
+    @media (max-width: 420px) { .topright { gap: 8px; } .topright .btn { padding-left: 14px; padding-right: 14px; font-size: .875rem; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
     @media print { .top .btn, .gate, #pop { display: none; } details > * { display: block !important; } }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -249,7 +261,14 @@
         <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M48 10H75A5 5 0 0 1 80 15V41A5 5 0 0 1 75 46H48A18 18 0 0 1 48 10Z" fill="#1A1816" /><path d="M52 54H25A5 5 0 0 0 20 59V85A5 5 0 0 0 25 90H52A18 18 0 0 0 52 54Z" fill="#B8935A" /></svg>
         Simply
       </a>
-      <a class="btn quiet" href="/book/">Book a call</a>
+      <div class="topright">
+        <div class="lang" role="group" aria-label="Language / Язык" data-lang="en">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-set="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+          <button type="button" data-set="ru" aria-pressed="false" lang="ru" aria-label="Русский">RU</button>
+        </div>
+        <a class="btn quiet" href="/book/">Book a call</a>
+      </div>
     </div>
   </header>
 
@@ -534,7 +553,7 @@
       </ul>
       <div class="fine">
         <p>Need it fast? Rush work is 25% more.</p>
-        <p>Domain management is the cost of the domain plus $30 a year.</p>
+        <p>Domain management is the cost of the domain plus $30 a year, with free email forwarding.</p>
       </div>
     </details>
 
@@ -608,7 +627,8 @@
       clearTimeout(timer);
       if (current === el) return;
       close(true);
-      const [title, html] = T[el.dataset.term];
+      const ru = document.documentElement.lang === 'ru' && window.RU_TERMS;
+      const [title, html] = (ru && ru[el.dataset.term]) || T[el.dataset.term];
       pop.innerHTML = `<b class="pt">${title}</b>${html}`;
       pop.id = 'pop';
       pop.hidden = false;
@@ -663,5 +683,6 @@
     });
   })();
   </script>
+  <script src="/pricing/ru.js"></script>
 </body>
 </html>
