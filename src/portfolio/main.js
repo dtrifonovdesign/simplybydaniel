@@ -3,6 +3,7 @@ import '../style.css';
 import './portfolio.css';
 import { initAnalytics, track } from '../analytics.js';
 import { initNotice } from '../notice.js';
+import { initSeasonal } from '../seasonal.js';
 import { PROJECTS } from './projects.js';
 import { createRing } from './ring.js';
 
@@ -15,6 +16,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, 
 
 initAnalytics({ sections: [], prefix: 'view-' });
 initNotice();
+initSeasonal();
 
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('is-scrolled', window.scrollY > 24), { passive: true });

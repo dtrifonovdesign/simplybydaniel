@@ -333,3 +333,9 @@ html.fx-off .arrow-overlay g { filter: none !important; }
   .nav__links a:not(.btn) { order: 2; text-decoration: none; padding-block: 10px; }
   .nav__links .btn { order: 0; margin-left: auto; white-space: nowrap; min-height: 40px; padding: 8px 16px; }
 }
+
+/* Christmas snow (src/seasonal.js): December only */
+.snow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 55; pointer-events: none; }
+.snow-toggle { position: fixed; z-index: 58; left: 16px; bottom: max(16px, env(safe-area-inset-bottom)); min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(244,238,227,.28); background: rgba(26,24,22,.78); color: var(--cream); font: 600 .8125rem/1 var(--font-body); cursor: pointer; backdrop-filter: blur(6px); }
+.snow-toggle:hover { background: var(--ink); }
+.snow-toggle:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }

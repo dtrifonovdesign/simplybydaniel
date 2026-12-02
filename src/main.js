@@ -10,6 +10,7 @@ import { scroll, updateScroll } from './scroll.js';
 import { initAnalytics } from './analytics.js';
 import { initNotice } from './notice.js';
 import { initPromo } from './promo.js';
+import { initSeasonal } from './seasonal.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = window.matchMedia('(min-width: 860px)').matches;
@@ -29,6 +30,7 @@ const perf = initPerf({ wide, reduced });
 initAnalytics();
 initNotice();
 initPromo();
+initSeasonal({ lowPower: perf.tier === 'low' });
 // Old gallery links (/?gallery=vindra) now live on the portfolio page.
 const oldGallery = new URLSearchParams(location.search).get('gallery');
 if (oldGallery !== null) location.replace('./portfolio/?project=' + encodeURIComponent(oldGallery));
