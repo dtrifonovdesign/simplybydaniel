@@ -1,7 +1,7 @@
 """Cover art for the portfolio ring: a logo or the best bit of artwork, instead of a page screenshot.
 Writes public/portfolio/<id>/cover.webp (1280x800). The Briks and G&E logos are read from Downloads."""
 import os
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = f'{SITE}/public'
@@ -100,29 +100,83 @@ art = art.resize((round(art.width * 760 / art.height), 760), Image.LANCZOS)
 card.paste(art, ((W - art.width) // 2, 20))
 save(card, 'craigslist')
 
-# Sky: the birds, gathered closer, with the name
-shot = load(f'{PUB}/concepts/birds-in-the-sky/screenshot.webp')
-shot = shot.resize((1600, 1000), Image.LANCZOS)
-column = shot.crop((700, 0, 701, 1000)).convert('RGB')
-card = column.resize((W, H)).convert('RGBA')
+# Sky: a small flock drawn fresh at full size, in the concept's pixel-square style
+import random
+S = 3
+top, mid, low = (125, 178, 231), (190, 220, 244), (238, 246, 252)
+ramp = Image.new('RGB', (1, H))
+for y in range(H):
+    t = y / (H - 1)
+    a, b, k = (top, mid, t / .55) if t < .55 else (mid, low, (t - .55) / .45)
+    ramp.putpixel((0, y), tuple(round(a[i] + (b[i] - a[i]) * k) for i in range(3)))
+card = ramp.resize((W * S, H * S)).convert('RGBA')
+layer = Image.new('RGBA', card.size, (0, 0, 0, 0))
+d = ImageDraw.Draw(layer)
+rng = random.Random(7)  # same flock every run
+
+# A bird facing right, in a 100 x 80 box: (colour, outline), painted in order
+BIRD = [
+    ('far', [(50, 42), (60, 16), (70, 4), (72, 24), (66, 44)]),                       # far wing
+    ('tail', [(30, 48), (2, 40), (10, 50), (0, 62), (32, 56)]),                       # forked tail
+    ('back', [(26, 50), (42, 40), (62, 38), (76, 32), (86, 36), (88, 44), (74, 46)]), # back and head
+    ('belly', [(26, 52), (50, 46), (82, 44), (70, 58), (52, 64), (36, 60)]),          # breast
+    ('wing', [(40, 46), (30, 22), (14, 2), (36, 8), (54, 22), (62, 44), (52, 52)]),   # near wing
+    ('tip', [(14, 2), (36, 8), (42, 12), (26, 17)]),
+    ('beak', [(87, 38), (99, 42), (87, 45)]),
+    ('eye', [(79, 37), (83, 37), (83, 41), (79, 41)]),
+]
 
 
-def bird(box, scale, at):
-    patch = shot.crop(box).convert('RGB')
-    behind = column.crop((0, box[1], 1, box[3])).resize(patch.size)
-    r, g, b = ImageChops.difference(patch, behind).split()
-    alpha = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 0 if v < 8 else min(255, (v - 8) * 9))
-    patch.putalpha(alpha)
-    size = (round(patch.width * scale), round(patch.height * scale))
-    card.alpha_composite(patch.resize(size, Image.LANCZOS), at)
+def inside(x, y, poly):
+    hit = False
+    for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            hit = not hit
+    return hit
 
 
-bird((1160, 0, 1340, 115), 1.7, (170, 0))
-bird((1065, 335, 1240, 510), 2.1, (770, 120))
-bird((840, 745, 1190, 1000), 1.35, (420, H - round(255 * 1.35)))
-d = ImageDraw.Draw(card)
-d.text((110, 400), 'sky', font=font('consolab.ttf', 170), fill='#14233B', anchor='lm')
-save(card, 'birds-in-the-sky')
+def shade(hex_, jitter=10):
+    k = rng.randint(-jitter, jitter)
+    return tuple(max(0, min(255, int(hex_[i:i + 2], 16) + k)) for i in (1, 3, 5))
+
+
+def square(x, y, size, colour, alpha=255):
+    h = size * S / 2
+    d.rounded_rectangle([x * S - h, y * S - h, x * S + h, y * S + h], radius=size * S * .12, fill=colour + (alpha,))
+
+
+def bird(x, y, width, cell, colours):
+    u = width / 100
+    cols, rows = int(width / cell) + 1, int(80 * u / cell) + 1
+    for r in range(rows):
+        for c in range(cols):
+            bx, by = (c + .5) * cell / u, (r + .5) * cell / u
+            part = None
+            for name, poly in BIRD:
+                if inside(bx, by, poly):
+                    part = name
+            if part:
+                px, py = x + (c + .5) * cell, y + (r + .5) * cell
+                square(px, py, cell * .86, shade(colours[part]))
+                # loose squares drifting off behind, fading as they go
+                if bx < 46 and rng.random() < .16:
+                    far = rng.uniform(1.5, 7)
+                    square(px - far * cell, py + rng.uniform(-1, 1.5) * cell, cell * max(.28, .7 - far * .07),
+                           shade(colours[part]), int(190 - far * 20))
+
+
+def plumage(back, wing, belly, accent):
+    return {'far': wing, 'tail': back, 'back': back, 'belly': belly, 'wing': wing, 'tip': back,
+            'beak': accent, 'eye': '#F4F1EA'}
+
+
+# the lead bird, then two further off
+bird(540, 170, 590, 14, plumage('#16243C', '#2C4468', '#E8662B', '#F2B53C'))
+bird(200, 108, 250, 9, plumage('#25272C', '#6B7280', '#E9E6DF', '#E8662B'))
+bird(270, 500, 190, 8, plumage('#1B1D22', '#33363D', '#E9B949', '#C93D2B'))
+bird(80, 340, 92, 5, plumage('#3F5A78', '#5E7B9B', '#C9D8E8', '#3F5A78'))
+card.alpha_composite(layer)
+save(card.resize((W, H), Image.LANCZOS), 'birds-in-the-sky')
 
 # Coca-Cola: the headline and cans, without the navigation
 shot = load(f'{PUB}/concepts/coca-cola/screenshot.webp')
@@ -133,4 +187,10 @@ logo = load(os.path.expanduser('~/.claude/pashas-home-watch/logo-kit/png/pashas-
 logo = logo.crop(logo.getbbox())
 card = Image.new('RGBA', (W, H), '#162A43')
 save(centre(card, logo, round(logo.width * 640 / logo.height)), 'pashas-home-watch')
+# Wise Choice: its colour logo on the site's warm cream
+import fitz
+page = fitz.open(os.path.expanduser('~/Documents/ourwisechoice-site/brand/logo/wise-choice-logo-site.svg'))[0]
+pix = page.get_pixmap(matrix=fitz.Matrix(900 / page.rect.width, 900 / page.rect.width), alpha=True)
+logo = Image.open(__import__('io').BytesIO(pix.tobytes('png'))).convert('RGBA')
+save(centre(Image.new('RGBA', (W, H), '#E9E3D9'), logo, 880), 'wise-choice')
 print('covers written')
