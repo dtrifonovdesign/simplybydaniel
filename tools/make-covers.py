@@ -193,4 +193,7 @@ page = fitz.open(os.path.expanduser('~/Documents/ourwisechoice-site/brand/logo/w
 pix = page.get_pixmap(matrix=fitz.Matrix(900 / page.rect.width, 900 / page.rect.width), alpha=True)
 logo = Image.open(__import__('io').BytesIO(pix.tobytes('png'))).convert('RGBA')
 save(centre(Image.new('RGBA', (W, H), '#E9E3D9'), logo, 880), 'wise-choice')
+# Home Run Realty: its stacked colour logo on the site's warm white
+logo = Image.open(os.path.expanduser('~/Documents/home-run-realty-site/assets/logo/png/home-run-realty-logo-stacked-full-color.png')).convert('RGBA')
+save(centre(Image.new('RGBA', (W, H), '#FAF8F3'), logo, round(logo.width * 560 / logo.height)), 'home-run-realty')
 print('covers written')

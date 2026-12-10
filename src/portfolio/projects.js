@@ -16,6 +16,15 @@ export const PROJECTS = [
     links: [{ label: 'Visit ourwisechoice.com ↗', href: 'https://ourwisechoice.com' }],
   },
   {
+    id: 'home-run-realty',
+    title: 'Home Run Realty',
+    kind: 'Website',
+    note: 'A website for a Twin Cities broker and loan officer, in English and Russian, with a home search and financing guides.',
+    image: './home-run-realty/screenshot.webp',
+    cover: './home-run-realty/cover.webp',
+    links: [{ label: 'Visit myhomerunrealty.com ↗', href: 'https://myhomerunrealty.com' }],
+  },
+  {
     id: 'vindra',
     title: 'Vindra',
     kind: 'Concept',

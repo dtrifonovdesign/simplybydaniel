@@ -96,6 +96,24 @@ body.is-loading [data-intro] { opacity: 0 !important; transform: translateY(16px
 }
 @media (max-width: 480px) { .site { grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-3); padding: 10px; } }
 
+/* VIP members banner */
+.vipbar { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-5); margin-top: clamp(32px, 6vh, 64px); padding-block: 14px; border-block: 1px solid var(--line); }
+.vipbar__label { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; white-space: nowrap; }
+.vipbar__label i { font-style: normal; display: inline-block; transition: transform .35s var(--ease-out); }
+.vipbar__label:hover i { transform: translateX(4px); }
+.vipbar__view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.vipbar__track { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: vipbar 40s linear infinite; }
+.vipbar__view:hover .vipbar__track, .vipbar__view:focus-within .vipbar__track { animation-play-state: paused; }
+.vipbar__track li { flex: none; padding-right: clamp(36px, 5vw, 64px); }
+.vipbar__track a { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-family: var(--font-heading); font-weight: 600; font-size: var(--fs-h4); white-space: nowrap; }
+.vipbar__track img { display: block; height: 28px; width: auto; }
+.vipbar__track a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+/* In the hero the 3D mark sits top-right and the arrow runs across the top, so the band sits below the buttons, kept to the width of the text column. */
+.vipbar--top { position: relative; order: 2; margin-top: clamp(28px, 5vh, 48px); max-width: 560px; }
+@keyframes vipbar { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .vipbar__track { animation: none; } .vipbar__track .dup { display: none; } .vipbar__view { overflow-x: auto; } }
+@media (max-width: 600px) { .vipbar { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
 /* About */
 .about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
 .about__photos { position: relative; min-height: 520px; }
