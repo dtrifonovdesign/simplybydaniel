@@ -34,6 +34,15 @@ export const PROJECTS = [
     links: [{ label: 'Launch the animation', href: '../concepts/vindra/' }],
   },
   {
+    id: 'gator-state-storage',
+    title: 'Gator State Storage',
+    kind: 'Website',
+    note: 'A website for a self storage facility in Haverhill, Florida, with promos, unit rates and online rental up front.',
+    image: './gator-state-storage/screenshot.webp',
+    cover: './gator-state-storage/cover.webp',
+    links: [{ label: 'Visit statestoragehaverhill.com ↗', href: 'https://statestoragehaverhill.com' }],
+  },
+  {
     id: 'briks',
     title: 'Briks Contracting',
     kind: 'Brand and website',
