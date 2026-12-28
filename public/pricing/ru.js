@@ -28,6 +28,13 @@
     'Custom': 'Индивидуально',
     '$1,999+Depending on the job': '$1,999+<small>Зависит от проекта</small>',
 
+    'or rent it for $69 a month': 'или в аренду за <b>$69</b> в месяц',
+    'or rent it for $149 a month': 'или в аренду за <b>$149</b> в месяц',
+    'or rent it for $199 a month': 'или в аренду за <b>$199</b> в месяц',
+    'or rent it from $269 a month': 'или в аренду от <b>$269</b> в месяц',
+    'Own it or rent it': 'Купить или арендовать',
+    'Buy your website once and it\'s yours. Or rent the same package by the month, with hosting and Basic Care included. Cancel any time, and the site goes offline at the end of the month you\'ve paid for. Your domain, logo, words and photos stay yours. VIP Visibility is a separate plan, apart from the 3 months that come with Business VIP.':
+      'Оплатите сайт один раз, и он ваш. Или арендуйте тот же пакет помесячно: хостинг и план «Базовый уход» уже включены. Отменить можно в любой момент, и сайт отключится в конце оплаченного месяца. Ваш домен, логотип, тексты и фотографии остаются вашими. «VIP-Видимость» — отдельный план, не считая 3 месяцев, которые входят в «Бизнес VIP».',
     'Pages': 'Страницы',
     'Be found on Google': 'Поиск в Google',
     'Edit it yourself': 'Редактируйте сами',
