@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Websites for Realtors with IDX Home Search | Simply</title>
+<meta name="description" content="Realtor websites with IDX home search on your own domain and a custom home value calculator. IDX Broker Developer Partner: the $100 setup fee is waived.">
+<link rel="canonical" href="https://simplybydaniel.com/realtors/">
+<meta name="theme-color" content="#0E1F20">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simplybydaniel.com/realtors/">
+<meta property="og:title" content="Stop sending your buyers to Zillow">
+<meta property="og:description" content="Realtor websites with home search and a home value calculator, by Simply.">
+<meta property="og:image" content="https://simplybydaniel.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/lake-minnetonka.webp">
+<style>
+:root{
+  --lake:#0E1F20; --lake-2:#17302F; --cream:#F4EEE3; --paper:#FBF7EF; --sand:#E3D8C4; --ink:#1A1816; --stone:#5C554B; --brass:#B8935A; --brass-lift:#D9B87F;
+  --head:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --r:22px; --wrap:min(1140px,100% - 40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--brass) var(--lake)}
+body{background:var(--cream);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--brass);color:var(--lake)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.6rem)}
+a{color:inherit;text-underline-offset:4px}
+img{display:block;max-width:100%}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid transparent;font:600 1rem var(--body);text-decoration:none;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-brass{background:var(--brass-lift);color:var(--lake);box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
+.btn-brass:hover{background:#E6C893}
+.btn-ink{background:var(--ink);color:var(--cream);box-shadow:0 16px 30px -18px rgba(26,24,22,.7)}
+.btn-ghost{border-color:rgba(244,238,227,.55);color:var(--cream);background:rgba(14,31,32,.55)}
+.btn-ghost:hover{background:rgba(14,31,32,.85)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .3s,box-shadow .3s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+header img{width:124px}
+header .dark{display:none}
+header .btn{min-height:42px;padding:0 20px;font-size:.95rem}
+header.solid{background:rgba(244,238,227,.96);box-shadow:0 10px 30px -22px rgba(26,24,22,.6)}
+header.solid .dark{display:block}
+header.solid .light{display:none}
+header.solid .btn{background:var(--ink);color:var(--cream)}
+
+/* hero: the map */
+.hero{position:relative;min-height:max(640px,100svh);display:grid;place-items:center;overflow:hidden;background:var(--lake);color:var(--cream);isolation:isolate}
+.layer{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;pointer-events:none;will-change:transform}
+.map{z-index:-3}
+.cloud-a{z-index:-1;animation:drift 38s ease-in-out infinite alternate}
+.cloud-b{z-index:3;opacity:.55;animation:drift 52s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{translate:-1.6% -.6%}to{translate:1.6% .8%}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 50% at 50% 50%,rgba(9,22,23,.78),rgba(9,22,23,0) 72%)}
+.hero-copy{position:relative;z-index:4;text-align:center;width:min(920px,100% - 36px);padding:96px 0 40px}
+.hero h1{font-size:clamp(2.7rem,7.4vw,6rem);text-shadow:0 4px 40px rgba(0,0,0,.55)}
+.lede{margin:22px auto 0;max-width:36ch;font-size:clamp(1.1rem,1.8vw,1.35rem);font-weight:500;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+header nav{display:flex;gap:30px;font-weight:500;font-size:.98rem}
+header nav a{text-decoration:none}
+header nav a:hover{text-decoration:underline}
+header:not(.solid) nav{color:var(--cream);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.partner{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:26px;padding:10px 22px;border-radius:28px;background:rgba(14,31,32,.82);font-weight:500;font-size:.95rem}
+.partner b{color:var(--brass-lift);font-weight:600}
+.partner s{opacity:.65}
+
+.pin{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);animation:bob 7s ease-in-out infinite}
+.pin span{display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:999px;background:var(--paper);font-weight:600;font-size:.92rem;white-space:nowrap;box-shadow:0 18px 40px -14px rgba(0,0,0,.65)}
+.pin i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--lake);color:var(--brass-lift)}
+.pin i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pin::after{content:"";width:1px;height:38px;background:var(--paper)}
+.pin u{width:11px;height:11px;border-radius:50%;background:var(--brass-lift);box-shadow:0 0 0 6px rgba(217,184,127,.25)}
+.pin:hover span{background:#fff}
+@keyframes bob{50%{translate:0 -9px}}
+.p1{left:7%;top:19%}
+.p2{right:7%;top:17%;animation-delay:-2.4s}
+.p3{right:13%;bottom:7%;animation-delay:-4.6s}
+
+/* pains: a lock screen */
+.intro{margin-top:18px;max-width:42ch;font-size:1.14rem}
+.pains{padding:clamp(88px,11vw,150px) 0;background:radial-gradient(120% 90% at 80% 0,#E9DFCC,var(--cream) 60%)}
+.pains-grid{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start}
+.pains-grid>div{position:sticky;top:130px}
+.pains-grid>div.rise{position:sticky}
+.pains .intro{color:var(--stone)}
+.pings{list-style:none;display:grid;gap:26px}
+.pings li{transition-delay:calc(var(--i)*90ms)}
+.ping{background:var(--lake);color:var(--cream);border-radius:var(--r);padding:20px 24px 22px;box-shadow:0 30px 50px -30px rgba(14,31,32,.8)}
+.ping span{font-size:.85rem;color:#9FAEA9;font-variant-numeric:tabular-nums}
+.ping p{font:600 clamp(1.2rem,2vw,1.5rem)/1.3 var(--head);letter-spacing:-.015em;margin-top:4px}
+.fix{position:relative;display:flex;gap:12px;align-items:center;margin:-8px 18px 0 34px;padding:22px 20px 14px;background:var(--paper);border-radius:0 0 18px 18px;font-weight:600;z-index:-1;box-shadow:0 22px 36px -28px rgba(60,44,20,.6)}
+.pings li{position:relative;isolation:isolate}
+.fix svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--brass);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* search: a working sample */
+.search{background:var(--lake);color:var(--cream);padding:clamp(88px,11vw,140px) 0}
+.search-head{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end;margin-bottom:44px}
+.search-head h2{max-width:15ch}
+.fee{display:grid;grid-template-columns:auto auto;gap:0 14px;align-items:baseline;justify-content:start;font-family:var(--head);font-weight:600}
+.fee s{font-size:2rem;color:#9FAEA9}
+.fee strong{font-size:clamp(3.6rem,7vw,5.4rem);line-height:1;color:var(--brass-lift);letter-spacing:-.04em}
+.fee span{grid-column:1/-1;font:500 1rem var(--body)}
+.demo{background:var(--paper);color:var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:0 60px 100px -40px rgba(0,0,0,.75)}
+.bar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--sand)}
+.domain{font-weight:600;margin-right:auto}
+.chips{display:flex;gap:6px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--sand);background:transparent;font:500 .95rem var(--body);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.price{display:flex;align-items:center;gap:10px;margin:0;font-weight:500}
+.price output{font-weight:600;min-width:4.6em;font-variant-numeric:tabular-nums}
+.price input{width:150px;height:40px;margin:0;padding:0;border:0;background:transparent;accent-color:var(--ink)}
+.body{display:grid;grid-template-columns:7fr 5fr;height:440px}
+.mapbox{position:relative;background:var(--lake) url(img/lake-minnetonka.webp) center/170% no-repeat}
+.tag{position:absolute;translate:-50% -100%;padding:5px 11px;border-radius:999px;background:var(--paper);font:600 .85rem var(--body);box-shadow:0 10px 22px -8px rgba(0,0,0,.8);transition:scale .3s var(--ease),background-color .2s}
+.tag::after{content:"";position:absolute;left:50%;top:100%;translate:-50% -3px;border:5px solid transparent;border-top-color:inherit;border-top:6px solid var(--paper)}
+.tag.on{background:var(--brass-lift);scale:1.18;z-index:2}
+.tag.on::after{border-top-color:var(--brass-lift)}
+.homes{list-style:none;overflow:auto;padding:12px;display:grid;gap:10px;align-content:start;overscroll-behavior:contain}
+.homes li{display:flex;gap:14px;align-items:center;padding:10px;border-radius:14px;border:1px solid var(--sand);cursor:default;transition:border-color .2s,box-shadow .2s}
+.homes li:hover,.homes li:focus{border-color:var(--brass);box-shadow:0 14px 26px -18px rgba(60,44,20,.7)}
+.homes svg{width:92px;height:70px;flex:none;border-radius:10px}
+.homes b{display:block;font:600 1.2rem var(--head)}
+.homes span{display:block;font-size:.9rem;color:var(--stone);line-height:1.45}
+.homes .empty{display:block;border-style:dashed;color:var(--stone)}
+.count{padding:10px 18px;border-top:1px solid var(--sand);font-size:.9rem;font-weight:500}
+.fine{margin-top:18px;font-size:.85rem;color:#9FAEA9}
+.shot{margin:0;border-radius:var(--r);overflow:hidden;background:var(--paper);box-shadow:0 50px 90px -40px rgba(60,44,20,.55),0 12px 30px -18px rgba(0,0,0,.35)}
+.shot::before{content:"";display:block;height:30px;background:radial-gradient(circle 5px at 20px 15px,var(--sand) 98%,transparent),radial-gradient(circle 5px at 38px 15px,var(--sand) 98%,transparent),radial-gradient(circle 5px at 56px 15px,var(--sand) 98%,transparent),var(--paper)}
+.shot img{width:100%;height:auto}
+
+/* home value */
+.value{padding:clamp(88px,11vw,140px) 0}
+.value-grid{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.value h2{font-size:clamp(2.1rem,4.2vw,3.1rem)}
+.flow{list-style:none;margin:32px 0}
+.flow li{position:relative;padding:0 0 22px 36px;color:var(--stone)}
+.flow li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--brass)}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:6px;top:24px;bottom:2px;width:2px;background:var(--sand)}
+.flow b{display:block;color:var(--ink);font-size:1.12rem}
+
+/* process: a route with four stops */
+.process{padding:clamp(88px,11vw,140px) 0;background:var(--sand)}
+.process h2{max-width:18ch;margin-bottom:64px}
+.route{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.route li{position:relative;padding:44px 26px 0 0;transition-delay:calc(var(--i)*130ms)}
+.route li::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px dashed #9C8A66}
+.route li:last-child::before{right:auto;width:12px}
+.route i{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--lake);box-shadow:0 10px 14px -6px rgba(0,0,0,.5)}
+.route i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--brass-lift)}
+.route li:last-child i{background:#8C6A34}
+.route span{font-weight:600;font-size:.95rem}
+.route h3{font-size:1.5rem;margin:6px 0 8px}
+.route p{color:#453F36;max-width:30ch}
+
+/* why: laid out like a property listing */
+.why{padding:clamp(88px,11vw,140px) 0}
+.listing{display:grid;grid-template-columns:6fr 5fr;border-radius:var(--r);overflow:hidden;background:var(--paper);box-shadow:0 60px 100px -50px rgba(60,44,20,.6)}
+.photo{position:relative;min-height:420px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sign{position:absolute;left:18px;bottom:18px;padding:9px 18px;border-radius:999px;background:var(--lake);color:var(--brass-lift);font-weight:600}
+.sheet{padding:clamp(26px,3.4vw,46px)}
+.sheet h2{font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:22px}
+.sheet dl{margin-bottom:28px}
+.sheet dl div{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--sand)}
+.sheet dt{color:var(--stone)}
+.sheet dd{font-weight:600}
+
+.faq{padding:0 0 clamp(88px,12vw,150px);max-width:780px}
+.faq h2{margin-bottom:32px}
+details{border-top:1px solid var(--sand)}
+details:last-child{border-bottom:1px solid var(--sand)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font-weight:600;font-size:1.12rem;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--brass);stroke-width:2.2;stroke-linecap:round;transition:rotate .35s var(--ease)}
+details[open] summary svg{rotate:45deg}
+details p{padding:0 0 24px;color:var(--stone);max-width:65ch}
+
+/* close */
+.close{position:relative;background:var(--lake);color:var(--cream);padding:clamp(96px,13vw,170px) 0;overflow:hidden;isolation:isolate}
+.close .map{opacity:.5}
+.close .split{display:grid;gap:56px;grid-template-columns:1fr 1fr;align-items:center}
+form{background:var(--paper);color:var(--ink);padding:clamp(24px,4vw,40px);border-radius:var(--r);box-shadow:0 50px 90px -40px rgba(0,0,0,.7)}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:16px}
+label em{font-style:normal;font-weight:400;color:var(--stone)}
+input{display:block;width:100%;margin-top:6px;height:50px;padding:0 16px;border-radius:12px;border:1px solid #CFC2A9;background:#fff;font:400 1rem var(--body);color:var(--ink);caret-color:var(--brass)}
+input:focus{border-color:var(--ink)}
+input[aria-invalid="true"]{border-color:#A2382B}
+.hp{position:absolute;left:-9999px}
+form .btn{width:100%;justify-content:center;margin-top:4px}
+form .btn:disabled{opacity:.6;cursor:wait;transform:none}
+.status{margin-top:14px;font-weight:500;min-height:1.6em}
+.status.bad{color:#A2382B}
+.note{font-size:.82rem;color:var(--stone)}
+
+footer{background:var(--lake);color:#B9C4BF;border-top:1px solid rgba(244,238,227,.14);padding:34px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer img{width:110px}
+
+.js .rise{opacity:.001;translate:0 28px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.js .rise.in{opacity:1;translate:0 0}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .close .split,.pains-grid,.value-grid,.listing{grid-template-columns:1fr}
+  .close .split{gap:44px}
+  .pains-grid>div.rise{position:static}
+  .body{grid-template-columns:1fr;height:auto}
+  .mapbox{height:250px;background-size:cover}
+  .homes{max-height:320px}
+  .domain{width:100%}
+  .route{grid-template-columns:1fr}
+  .route li{padding:0 0 34px 48px}
+  .route li::before{left:11px;right:auto;top:0;bottom:0;width:0;border-top:0;border-left:2px dashed #9C8A66}
+  .route li:last-child::before{width:0;height:12px}
+  .photo{min-height:240px}
+  .p1{left:50%;top:auto;bottom:96px;transform:translateX(-106%)}
+  .p2{right:auto;left:50%;top:auto;bottom:96px;transform:translateX(6%)}
+  .p3{display:none}
+  .pin span{font-size:.76rem;padding-right:12px;gap:7px}
+  .pin i{width:26px;height:26px}
+  .pin::after{height:22px}
+  .hero{min-height:max(760px,100svh)}
+  .hero-copy{padding:80px 0 180px}
+  .layer{inset:0;width:100%;height:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rise{opacity:1;translate:0 0}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header id="top">
+  <div class="wrap">
+    <a href="/" aria-label="Simply home"><img class="light" src="img/simply-clear-reversed.png" alt="Simply"><img class="dark" src="img/simply-clear-color.png" alt="Simply"></a>
+    <nav aria-label="Page"><a href="#search">Home search</a><a href="#process">Process</a><a href="#why">Why Simply</a></nav>
+    <a class="btn btn-ghost" href="#start">Get started</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img class="layer map" data-depth=".18" src="img/lake-minnetonka.webp" alt="">
+  <img class="layer cloud-a" data-depth=".05" src="img/clouds-1.webp" alt="">
+
+  <a class="pin p1" href="#search"><span><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></i>Home search</span><u></u></a>
+  <a class="pin p2" href="#value"><span><i><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg></i>Home value</span><u></u></a>
+  <a class="pin p3" href="#why"><span><i><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></i>Your name up front</span><u></u></a>
+
+  <div class="hero-copy">
+    <h1>Stop sending your buyers to Zillow.</h1>
+    <p class="lede">We design real estate websites with home search and a home value tool built in.</p>
+    <div class="actions">
+      <a class="btn btn-brass" href="#start">Get my website <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="https://myhomerunrealty.com" target="_blank" rel="noopener">See one live</a>
+    </div>
+    <p class="partner"><b>IDX Broker Developer Partner</b><span><s>$100</s> setup fee waived</span></p>
+  </div>
+
+  <img class="layer cloud-b" data-depth="-.08" src="img/clouds-2.webp" alt="">
+</section>
+
+<section class="pains">
+  <div class="wrap pains-grid">
+    <div class="rise">
+      <h2>What happens after hours.</h2>
+      <p class="intro">Your clients keep looking when you’re off the clock. Here is where they go, and what your site should do instead.</p>
+    </div>
+    <ul class="pings">
+      <li class="rise" style="--i:0"><div class="ping"><span>9:41 PM</span><p>Your buyer is saving homes on a portal.</p></div><p class="fix"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Give them search on your site.</p></li>
+      <li class="rise" style="--i:1"><div class="ping"><span>10:15 PM</span><p>A neighbor is checking their home’s value somewhere else.</p></div><p class="fix"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Let your site take the address.</p></li>
+      <li class="rise" style="--i:2"><div class="ping"><span>11:02 PM</span><p>A visitor can’t tell your site from the last agent’s.</p></div><p class="fix"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Get a design that is only yours.</p></li>
+      <li class="rise" style="--i:3"><div class="ping"><span>7:30 AM</span><p>A portal lead may be going to other agents too.</p></div><p class="fix"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Collect leads that come only to you.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="search" id="search">
+  <div class="wrap">
+    <div class="search-head rise">
+      <div>
+        <h2>Home search on your own domain.</h2>
+        <p class="intro">MLS listings come in through IDX Broker, styled to match your brand. Try a sample.</p>
+      </div>
+      <p class="fee"><s>$100</s><strong>$0</strong><span>IDX Broker setup fee, waived with us</span></p>
+    </div>
+
+    <div class="demo rise" id="demo">
+      <div class="bar">
+        <span class="domain">yourname.com/search</span>
+        <div class="chips" role="group" aria-label="Bedrooms">
+          <button type="button" data-beds="0" aria-pressed="true">Any beds</button>
+          <button type="button" data-beds="3" aria-pressed="false">3+</button>
+          <button type="button" data-beds="4" aria-pressed="false">4+</button>
+        </div>
+        <label class="price">Up to <output id="max-out">$1.2M</output><input type="range" id="max" min="300000" max="1200000" step="50000" value="1200000" aria-label="Highest price"></label>
+      </div>
+      <div class="body">
+        <div class="mapbox" id="mapbox" aria-hidden="true"></div>
+        <ul class="homes" id="homes"></ul>
+      </div>
+      <p class="count" id="count" role="status"></p>
+    </div>
+    <p class="fine">Sample homes for illustration, not real listings. IDX Broker’s monthly plan is billed separately. MLS fees may apply. <a href="https://myhomerunrealty.com" target="_blank" rel="noopener">See search on a live site</a></p>
+  </div>
+</section>
+
+<section class="value wrap" id="value">
+  <div class="value-grid">
+    <div class="rise">
+      <h2>“What’s my home worth?” Let them ask you.</h2>
+      <ol class="flow">
+        <li><b>They type their address</b>on your site, not a portal.</li>
+        <li><b>They see a starting estimate</b>in seconds.</li>
+        <li><b>They ask you for the real number</b>and it lands in your inbox.</li>
+      </ol>
+      <a class="btn btn-ink" href="https://myhomerunrealty.com/home-value/" target="_blank" rel="noopener">Try a live one</a>
+    </div>
+    <figure class="shot rise"><img src="img/value.webp" loading="lazy" alt="Home value page on the Home Run Realty website asking for an address or ZIP code"></figure>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <h2 class="rise">From first call to live, usually about 2 weeks.</h2>
+    <ol class="route">
+      <li class="rise" style="--i:0"><i aria-hidden="true"></i><span>Day 1</span><h3>A call</h3><p>We talk about your market, your clients and what the site must do.</p></li>
+      <li class="rise" style="--i:1"><i aria-hidden="true"></i><span>Then</span><h3>Your quote</h3><p>A written price, before any work starts.</p></li>
+      <li class="rise" style="--i:2"><i aria-hidden="true"></i><span>Week 1–2</span><h3>Design and build</h3><p>Your brand, your words and photos, search connected.</p></li>
+      <li class="rise" style="--i:3"><i aria-hidden="true"></i><span>Launch</span><h3>You’re live</h3><p>On your domain. A monthly plan for updates is optional.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="why wrap" id="why">
+  <article class="listing rise">
+    <div class="photo">
+      <img src="img/home.webp" width="1440" height="900" loading="lazy" alt="Home Run Realty website home page, designed by Simply">
+      <span class="sign">Live now</span>
+    </div>
+    <div class="sheet">
+      <h2>Why agents should pick us.</h2>
+      <dl>
+        <div><dt>Designer</dt><dd>You work with the person building it</dd></div>
+        <div><dt>Design</dt><dd>Drawn for you, not a shared template</dd></div>
+        <div><dt>IDX</dt><dd>Developer Partner, $100 setup waived</dd></div>
+        <div><dt>Proof</dt><dd>Live for a Twin Cities broker</dd></div>
+        <div><dt>Also in</dt><dd>Lead forms, guides, SEO setup, phones, a second language</dd></div>
+      </dl>
+      <a class="btn btn-ink" href="https://myhomerunrealty.com" target="_blank" rel="noopener">Tour Home Run Realty</a>
+    </div>
+  </article>
+</section>
+
+<section class="faq wrap">
+  <h2 class="rise">Before you ask.</h2>
+  <details><summary>Can I keep my domain?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>Yes. Your new site goes live on the domain you already have. If you don’t have one, we help you get it.</p></details>
+  <details><summary>What is IDX?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>IDX is how MLS listings appear on an agent’s own website, so buyers can search there.</p></details>
+  <details><summary>Will it work with my MLS?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>IDX Broker supports many MLS boards. We check yours before anything is built.</p></details>
+  <details><summary>What does it cost?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>It depends on what your site needs. You get a written quote after a short call, before any work starts.</p></details>
+  <details><summary>Do I have to write everything?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Send what you have and tell us how you work. We shape it into pages with you.</p></details>
+</section>
+
+<section class="close" id="start">
+  <img class="layer map" src="img/lake-minnetonka.webp" alt="" loading="lazy">
+  <div class="wrap split">
+    <h2 class="rise">Your next client is searching now.</h2>
+    <form id="lead" novalidate data-endpoint="https://formsubmit.co/ajax/89e2eb29402e4aeecfc7b4837f99bb9a">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Phone <em>(optional)</em><input type="tel" name="phone" autocomplete="tel"></label>
+      <label>Current website <em>(optional)</em><input name="website" inputmode="url" autocomplete="url"></label>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-ink" type="submit">Get my website</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p class="note">By sending this you agree to the <a href="/privacy/">privacy policy</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" aria-label="Simply home"><img src="img/simply-clear-reversed.png" alt="Simply"></a>
+    <span>© 2026 Simply by Daniel · <a href="/">Home</a> · <a href="/portfolio/">Portfolio</a> · <a href="/privacy/">Privacy</a></span>
+    <span>Aerial imagery: USGS</span>
+  </div>
+</footer>
+
+<script>
+const bar = document.querySelector('header'), hero = document.querySelector('.hero');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const layers = [...hero.querySelectorAll('[data-depth]')];
+function onScroll() {
+  bar.classList.toggle('solid', scrollY > hero.offsetHeight - 90);
+  // the map and the two cloud decks move at different speeds, so the clouds part as you go down
+  if (!still && scrollY < hero.offsetHeight) for (const l of layers) {
+    const d = +l.dataset.depth;
+    l.style.transform = `translate3d(0,${scrollY * d}px,0) scale(${1 + scrollY * Math.abs(d) / 2400})`;
+  }
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rise').forEach((el) => io.observe(el));
+
+// sample home search: made-up homes, placed on the map by hand
+const HOMES = [
+  ['Excelsior', 489000, 3, 2, 1620, 30, 66, '#C9B48E', '#3E564E'],
+  ['Chanhassen', 615000, 4, 3, 2540, 58, 84, '#9DB0A8', '#4A3B30'],
+  ['Wayzata', 1150000, 5, 4, 3980, 74, 30, '#E3D8C4', '#22383A'],
+  ['Mound', 345000, 2, 1, 1080, 18, 46, '#C7A27C', '#5A4634'],
+  ['Orono', 875000, 4, 3, 3120, 42, 22, '#B9C2B4', '#2F4440'],
+  ['Minnetonka', 540000, 3, 3, 2210, 82, 64, '#D9C7A6', '#6B4B3A'],
+];
+const art = (wall, roof) => `<svg viewBox="0 0 92 70" aria-hidden="true"><rect width="92" height="70" fill="#CFDAD6"/><rect y="52" width="92" height="18" fill="#7F9173"/><path d="M16 56V34h46v22z" fill="${wall}"/><path d="M12 36 39 16l27 20z" fill="${roof}"/><path d="M58 56V40h20v16z" fill="${wall}"/><path d="M55 42l13-10 13 10z" fill="${roof}"/><path d="M34 56V42h10v14z" fill="${roof}"/><path d="M21 40h8v8h-8zM49 40h8v8h-8zM64 45h8v11h-8z" fill="#F4EEE3"/></svg>`;
+const money = (n) => n >= 1e6 ? `$${+(n / 1e6).toFixed(2)}M` : `$${Math.round(n / 1000)}K`;
+const demo = document.getElementById('demo'), list = document.getElementById('homes'), map = document.getElementById('mapbox'), range = document.getElementById('max');
+let beds = 0;
+function draw() {
+  const max = +range.value, found = HOMES.filter((h) => h[1] <= max && h[2] >= beds);
+  document.getElementById('max-out').textContent = money(max);
+  list.innerHTML = found.map(([town, price, bd, ba, sq, , , wall, roof], i) => `<li tabindex="0" data-i="${i}">${art(wall, roof)}<div><b>$${price.toLocaleString('en-US')}</b><span>${bd} bed · ${ba} bath · ${sq.toLocaleString('en-US')} sq ft</span><span>${town}</span></div></li>`).join('') || '<li class="empty">No homes match. Try a higher price or fewer bedrooms.</li>';
+  map.innerHTML = found.map((h, i) => `<span class="tag" data-i="${i}" style="left:${h[5]}%;top:${h[6]}%">${money(h[1])}</span>`).join('');
+  document.getElementById('count').textContent = `${found.length} sample ${found.length === 1 ? 'home' : 'homes'}`;
+}
+const light = (e) => { const li = e.target.closest('li[data-i]'); map.querySelectorAll('.tag').forEach((t) => t.classList.toggle('on', !!li && t.dataset.i === li.dataset.i)); };
+list.addEventListener('pointerover', light); list.addEventListener('focusin', light); list.addEventListener('click', light);
+range.addEventListener('input', draw);
+demo.querySelectorAll('[data-beds]').forEach((b) => b.addEventListener('click', () => { beds = +b.dataset.beds; demo.querySelectorAll('[data-beds]').forEach((o) => o.setAttribute('aria-pressed', o === b)); draw(); }));
+draw();
+
+const form = document.getElementById('lead'), status = form.querySelector('.status'), send = form.querySelector('button');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll('input[required]')].filter((i) => { const ok = i.value.trim() && i.checkValidity(); i.setAttribute('aria-invalid', !ok); return !ok; });
+  status.classList.toggle('bad', bad.length > 0);
+  if (bad.length) { status.textContent = 'Please add your name and a working email.'; bad[0].focus(); return; }
+  send.disabled = true; status.textContent = 'Sending…';
+  try {
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return;
+    data._subject = 'New realtor website lead';
+    const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
+    form.reset(); status.textContent = 'Sent. We’ll reply within one business day.';
+  } catch {
+    status.classList.add('bad'); status.textContent = 'That didn’t send. Check your connection and try again.';
+  } finally { send.disabled = false; }
+});
+</script>
+</body>
+</html>
