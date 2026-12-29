@@ -240,3 +240,5 @@ a { color: inherit; text-underline-offset: 3px; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* official wordmark file, never typed text */.wm-img{display:block;flex:none;margin-left:.033em;position:relative;top:.11em}.wm-img img{display:block;height:.98em;width:auto}.wm-img .wm-dark,.theme-ink .wm-img .wm-light,.on-ink .wm-img .wm-light,.mono-cream .wm-img .wm-light{display:none}.theme-ink .wm-img .wm-dark,.on-ink .wm-img .wm-dark,.mono-cream .wm-img .wm-dark{display:block}

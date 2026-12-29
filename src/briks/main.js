@@ -30,7 +30,7 @@ const SECTIONS = ['challenge', 'words', 'research', 'sketch', 'explore', 'finish
 initAnalytics({ sections: SECTIONS, prefix: 'briks-view-' });
 
 /* ------------------------------------------------------------------ logos */
-const simplyLockup = `${SIMPLY_MARK()}<span class="wordmark">Simply</span>`;
+const simplyLockup = `${SIMPLY_MARK()}<span class="wordmark wm-img"><img class="wm-light" src="/assets/logo/simply-wordmark-ink.png" alt="Simply"><img class="wm-dark" src="/assets/logo/simply-wordmark-cream.png" alt=""></span>`;
 ['#nav-simply', '#foot-simply'].forEach((s) => { $(s).innerHTML = simplyLockup; });
 $('#loader-simply').innerHTML = simplyLockup;
 $('#loader-simply').classList.add('logo-reveal');
