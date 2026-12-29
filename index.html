@@ -185,14 +185,24 @@
       </div>
         <div class="hero__copy">
           <p class="eyebrow reveal" data-intro>Web design by <span class="who">Daniel</span></p>
-          <h1 class="display reveal" style="--i:1" data-intro>Look as big as your business is.</h1>
-          <div class="hero__cta reveal" style="--i:3" data-intro>
-            <a class="btn btn--primary" href="./book/" data-track="cta-hero-book">Book a call</a>
-            <a class="btn btn--secondary" href="./audit/" data-track="cta-hero-audit">Take the free brand audit</a>
-          </div>
+          <h1 class="display reveal" style="--i:1" data-intro>Is your website losing you customers?</h1>
+          <form class="check reveal" style="--i:3" id="check-form" novalidate data-intro>
+            <label for="check-url">Find out. Enter your address.</label>
+            <div class="check__bar">
+              <input id="check-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" aria-describedby="check-note" />
+              <button class="btn btn--primary" type="submit">Check<span class="check__long">my site</span></button>
+            </div>
+            <p class="check__note" id="check-note" role="status"></p>
+          </form>
+          <p class="hero__other reveal" style="--i:4" data-intro>No website yet? <a href="./book/" data-track="cta-hero-book">Book a call</a></p>
         </div>
         <div class="scroll-cue reveal" style="--i:5" data-intro aria-hidden="true"><span>Scroll</span><i></i></div>
       </div>
+    </section>
+
+    <!-- Website checker results (src/checker.js) -->
+    <section class="report" id="report" aria-label="Your website check" hidden>
+      <div class="container"><div class="report__panel"></div></div>
     </section>
 
     <!-- About -->

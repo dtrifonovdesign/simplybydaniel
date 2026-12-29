@@ -176,6 +176,9 @@
 
     /* the form */
     var gate = $('#gate');
+    /* came here from the website check on the home page: bring what it found */
+    var checked = null;
+    try { checked = JSON.parse(sessionStorage.getItem('simply-check')); } catch (e) {}
     function flag(input, msg) { var f = input.closest('.field'); f.classList.toggle('is-error', !!msg); f.querySelector('small').textContent = msg || ''; input.setAttribute('aria-invalid', msg ? 'true' : 'false'); }
     gate.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') flag(e.target, ''); });
     gate.addEventListener('submit', function (e) {
@@ -189,7 +192,7 @@
       var btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…';
       fetch(gate.dataset.endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: 'Call request: ' + biz + ' (' + phone + ')', _template: 'table', _captcha: 'false', company_name: biz, phone: phone, source: 'Book a call page' })
+        body: JSON.stringify({ _subject: 'Call request: ' + biz + ' (' + phone + ')', _template: 'table', _captcha: 'false', company_name: biz, phone: phone, source: 'Book a call page', website: checked ? String(checked.site) : '', website_check: checked && checked.issues.length ? checked.issues.join('; ') : '' })
       }).then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); }).then(function (j) {
         if (j && j.success === 'false') throw new Error('bad');
         track('call-request');

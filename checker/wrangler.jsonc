@@ -1,0 +1,9 @@
+{
+  "name": "simply-site-check",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "check.simplyfordevs.com", "custom_domain": true }],
+  // 8 checks a minute per visitor
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }]
+}

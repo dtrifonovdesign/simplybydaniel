@@ -11,6 +11,7 @@ import { initAnalytics } from './analytics.js';
 import { initNotice } from './notice.js';
 import { initPromo } from './promo.js';
 import { initSeasonal, inSeason } from './seasonal.js';
+import { initChecker } from './checker.js';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = window.matchMedia('(min-width: 860px)').matches;
@@ -73,6 +74,10 @@ document.fonts?.ready.then(remeasure);
 remeasure();
 
 initCursor({ fine, reduced });
+initChecker({
+  remeasure,
+  scrollTo: (el) => (lenis ? (lenis.resize(), lenis.scrollTo(el, { duration: 1.2 })) : el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })),
+});
 initFeatures({ getStage: () => stage });
 
 // Pointer (fine pointers only)
@@ -138,10 +143,13 @@ arrowLine.style.strokeDasharray = '1';
 let arrowProg = 0;
 const aSmooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const whoEl = document.querySelector('.who');
+const reportEl = document.getElementById('report');
 let arrowShown = true;
 let arrowEnd = null;
 function arrowFrame(dt, sit) {
-  if (!whoEl || !sit || sit.a < 0.55) {
+  // once the website-check results are on the page, the arrow must not be strung across them
+  const covered = reportEl && !reportEl.hidden && scroll.y > 40;
+  if (!whoEl || !sit || sit.a < 0.55 || covered) {
     arrowProg = 0;
     arrowEnd = null;
     if (arrowShown) { arrowSvg.style.display = 'none'; arrowShown = false; } // nothing to composite while hidden
