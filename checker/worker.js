@@ -72,8 +72,8 @@ export function contacts(html) {
 
 const OURS = /(^|\.)(simplybydaniel\.com|simplyfordevs\.com)$/;
 
-// What goes into the CRM's "Site checks" list: successful checks, profile pages and sites that refuse checks.
-// Typos and dead addresses are left out.
+// What goes into the CRM's "Site checks" list: every checked address, including profile pages, sites that
+// refuse checks and ones that don't open.
 function logEntry(input, result, code) {
   let u;
   try { u = cleanUrl(input); } catch { return null; }
@@ -82,6 +82,9 @@ function logEntry(input, result, code) {
   if (result) return { site: result.site, url: result.url, ...contacts(result.html), note: '' };
   if (code === 'social') return { site: host + u.pathname.replace(/\/$/, ''), url: u.href, note: 'Profile page, no website of their own' };
   if (code === 'blocked') return { site: host, url: u.href, note: 'Could not be checked automatically' };
+  // a dead address may be a typo, or a business whose site is down: both are kept
+  if (code === 'unreachable') return { site: host, url: u.href, note: 'Would not open (down, or a typo)' };
+  if (code === 'broken') return { site: host, url: u.href, note: 'Shows an error page' };
   return null;
 }
 
