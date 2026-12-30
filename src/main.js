@@ -298,7 +298,7 @@ async function runIntro() {
   }
   const fontsReady = document.fonts
     ? Promise.race([
-        Promise.all([document.fonts.load('600 64px Fraunces'), document.fonts.load('500 16px Figtree')]),
+        Promise.all([document.fonts.load('500 16px Figtree')]),
         new Promise((r) => setTimeout(r, 1500)),
       ])
     : Promise.resolve();
