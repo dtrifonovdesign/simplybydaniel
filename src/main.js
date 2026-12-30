@@ -2,7 +2,6 @@ import './brand.css';
 import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
-import { createScene } from './scene.js';
 import { initCursor } from './cursor.js';
 import { initFeatures } from './features.js';
 import { initPerf } from './perf.js';
@@ -44,14 +43,21 @@ if (fine && wide && !reduced && perf.cfg.lenis) {
   lenis.stop();
 }
 
-// 3D scene
+// 3D scene: fetched and built after the first paint, so the page can respond while it loads
 let stage = null;
-try {
-  stage = createScene(canvas, { desktop: wide, fine, reduced, quality: perf.cfg });
-} catch (err) {
-  console.warn('WebGL unavailable', err);
-  body.classList.add('no-webgl');
-}
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+const stageReady = import('./scene.js')
+  .then(async ({ createScene }) => {
+    await nextFrame();
+    stage = createScene(canvas, { desktop: wide, fine, reduced, quality: perf.cfg });
+    await nextFrame();
+    stage.resize();
+    remeasure();
+  })
+  .catch((err) => {
+    console.warn('WebGL unavailable', err);
+    body.classList.add('no-webgl');
+  });
 perf.stats = () => (stage ? stage.stats() : '');
 perf.onChange((cfg) => {
   stage?.setQuality(cfg);
@@ -283,6 +289,7 @@ function finishIntro() {
 }
 
 async function runIntro() {
+  await stageReady;
   if (!stage || quick) {
     stage?.setIntro(1);
     canvas.style.opacity = '1';
