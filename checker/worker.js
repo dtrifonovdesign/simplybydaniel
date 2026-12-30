@@ -1,6 +1,7 @@
 // Website checker behind the box on simplybydaniel.com. It only fetches: one public home page plus a few facts
 // about it. The visitor's browser runs the rules (analyze.js), which keeps this inside Cloudflare's free plan.
-// Nothing is stored or logged here.
+// Each checked site is noted in the CRM
+// (Site checks) so Daniel can follow up.
 import { probe } from './probe.js';
 
 const ORIGINS = /^https:\/\/(www\.)?simplybydaniel\.com$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -60,6 +61,30 @@ async function readCapped(res) {
   return new Response(new Blob(chunks)).text();
 }
 
+// The first phone and email a site lists about itself, so there is a way to follow up.
+export function contacts(html) {
+  const clean = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/gi, ' ');
+  const decode = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+  const phone = decode(clean.match(/href\s*=\s*["']tel:([^"']+)/i)?.[1] || '') || clean.replace(/<[^>]+>/g, ' ').match(/\(?\b[2-9]\d\d\)?[\s.-]\d{3}[\s.-]\d{4}\b/)?.[0] || '';
+  const email = decode(clean.match(/href\s*=\s*["']mailto:([^"'?]+)/i)?.[1] || '');
+  return { phone: phone.trim().slice(0, 40), email: email.trim().slice(0, 200) };
+}
+
+const OURS = /(^|\.)(simplybydaniel\.com|simplyfordevs\.com)$/;
+
+// What goes into the CRM's "Site checks" list: successful checks, profile pages and sites that refuse checks.
+// Typos and dead addresses are left out.
+function logEntry(input, result, code) {
+  let u;
+  try { u = cleanUrl(input); } catch { return null; }
+  if (OURS.test(u.hostname)) return null;
+  const host = u.hostname.replace(/^www\./, '');
+  if (result) return { site: result.site, url: result.url, ...contacts(result.html), note: '' };
+  if (code === 'social') return { site: host + u.pathname.replace(/\/$/, ''), url: u.href, note: 'Profile page, no website of their own' };
+  if (code === 'blocked') return { site: host, url: u.href, note: 'Could not be checked automatically' };
+  return null;
+}
+
 export async function check(input) {
   const first = cleanUrl(input);
   if (SOCIAL.test(first.hostname)) throw new Fail('social');
@@ -93,7 +118,7 @@ export async function check(input) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
     const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', Vary: 'Origin', 'X-Robots-Tag': 'noindex' };
     if (ORIGINS.test(origin)) headers['Access-Control-Allow-Origin'] = origin;
@@ -108,10 +133,20 @@ export default {
       const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'anon' });
       if (!success) return reply({ error: 'busy' }, 429);
     }
+    const params = new URL(request.url).searchParams;
+    const input = params.get('url');
+    // noted after the answer is on its way, and a failure here never affects the visitor
+    const note = (result, code) => {
+      if (!env.CRM || params.has('quiet')) return;
+      const entry = logEntry(input, result, code);
+      if (entry) ctx.waitUntil(env.CRM.record(entry).catch(() => {}));
+    };
     try {
-      return reply(await check(new URL(request.url).searchParams.get('url')));
+      const result = await check(input);
+      note(result);
+      return reply(result);
     } catch (e) {
-      if (e instanceof Fail) return reply({ error: e.code }, e.status);
+      if (e instanceof Fail) { note(null, e.code); return reply({ error: e.code }, e.status); }
       return reply({ error: 'unreachable' });
     }
   },

@@ -4,6 +4,8 @@
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "routes": [{ "pattern": "check.simplyfordevs.com", "custom_domain": true }],
+  // the CRM keeps the list of checked sites
+  "services": [{ "binding": "CRM", "service": "simply-quote", "entrypoint": "CheckLog" }],
   // 8 checks a minute per visitor
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } }]
 }

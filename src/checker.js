@@ -33,6 +33,7 @@ export function initChecker({ scrollTo, remeasure }) {
   const note = document.getElementById('check-note');
   const panel = report.querySelector('.report__panel');
   const idle = note.textContent;
+  let quiet = false;
 
   const say = (message, isError) => { note.textContent = message; note.classList.toggle('is-error', !!isError); };
 
@@ -123,6 +124,7 @@ export function initChecker({ scrollTo, remeasure }) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const url = input.value.trim().replace(/\s+/g, '');
+    const silent = quiet;
     if (!/\.[a-z]{2,}/i.test(url)) {
       input.setAttribute('aria-invalid', 'true');
       say('Type your web address, like yourbusiness.com.', true);
@@ -137,7 +139,7 @@ export function initChecker({ scrollTo, remeasure }) {
 
     let data;
     try {
-      const res = await fetch(`${API}/?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(20000) });
+      const res = await fetch(`${API}/?url=${encodeURIComponent(url)}${silent ? '&quiet=1' : ''}`, { signal: AbortSignal.timeout(20000) });
       data = await res.json();
       if (!data.error) {
         // the rules are only downloaded once somebody actually runs a check
@@ -160,6 +162,10 @@ export function initChecker({ scrollTo, remeasure }) {
     scrollTo(report);
     heading.focus({ preventScroll: true });
   });
+
+  // "Their results" in the CRM opens /?check=site: run it without noting it as a new visit
+  const asked = new URLSearchParams(location.search).get('check');
+  if (asked) { input.value = asked; quiet = true; setTimeout(() => { form.requestSubmit(); quiet = false; }, 1500); }
 
   input.addEventListener('input', () => {
     if (input.getAttribute('aria-invalid')) { input.removeAttribute('aria-invalid'); say(idle); }
